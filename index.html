@@ -343,6 +343,262 @@
 
     @media(hover:none){.cursor-dot,.cursor-ring{display:none}}
     @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}[data-reveal]{opacity:1;transform:none}.hero-visual img,.case img{transform:none!important}}
+
+
+    /* v5 — clearer 20–40+ typography, Safari/iPhone reset, wider responsive coverage */
+    :root{
+      --content-max:1480px;
+    }
+
+    /* iOS/Safari: remove native blue control styling while preserving checkboxes */
+    button,
+    input:not([type="checkbox"]):not([type="radio"]),
+    textarea,
+    select{
+      -webkit-appearance:none;
+      appearance:none;
+      color:inherit;
+      -webkit-text-fill-color:currentColor;
+      border-radius:0;
+    }
+    button{color:inherit;-webkit-text-fill-color:currentColor}
+    button:focus,a:focus{outline-color:rgba(7,155,66,.45)}
+    button::-moz-focus-inner{border:0}
+    input[type="checkbox"],input[type="radio"]{-webkit-appearance:auto;appearance:auto}
+    .case-modal button,.modal button,.legal-modal button,.cases-controls button,.faq-q,.menu-btn,.cookie-actions button{
+      color:inherit!important;
+      -webkit-text-fill-color:currentColor!important;
+      -webkit-appearance:none!important;
+      appearance:none!important;
+    }
+    .case-modal-close,.modal-close,.legal-close,
+    .case-modal-nav button,.cases-arrow-btn,.cases-dot,
+    .case-arrow,.circle-arrow,.arrow{
+      color:inherit;
+      -webkit-text-fill-color:currentColor;
+    }
+
+    /* Bigger, more legible typography without losing the existing editorial character */
+    body{font-size:17px}
+    .wrap{width:min(var(--content-max),calc(100% - 56px))}
+    .eyebrow{font-size:12px;letter-spacing:.13em}
+    .display{font-size:clamp(60px,7.6vw,122px);line-height:.97}
+    .section-title{font-size:clamp(48px,5.25vw,82px);line-height:1.02}
+    .lead{font-size:clamp(20px,1.75vw,26px);line-height:1.52}
+    .small{font-size:14px}
+    .nav-links{font-size:14px}
+    .brand{font-size:14px}
+    .btn{min-height:58px;padding:0 24px;font-size:14px}
+    .hero-sub p{font-size:20px;line-height:1.55;max-width:690px}
+    .hero-chip{font-size:13px}
+    .trust-item{min-height:124px;padding:27px 27px}
+    .trust-item strong{font-size:38px}
+    .trust-item span{font-size:13px;line-height:1.45;max-width:150px}
+    .situation h3{font-size:clamp(36px,3.1vw,50px);line-height:1.08}
+    .situation p{font-size:16px;line-height:1.68;max-width:620px}
+    .situation .index{font-size:11px}
+    .process-aside p{font-size:19px;line-height:1.65}
+    .step{padding:34px 0}
+    .step .num{font-size:12px}
+    .step h3{font-size:34px;line-height:1.15}
+    .step p{font-size:16px;line-height:1.65}
+    .cases-head .lead{max-width:560px}
+    .case h3{font-size:clamp(32px,3.2vw,50px)}
+    .case p{font-size:14px;line-height:1.58}
+    .case-label{font-size:11px}
+    .payment-copy p{font-size:18px;line-height:1.7}
+    .payment-point{font-size:15px}
+    .payment-quote strong{font-size:31px}
+    .faq-aside p{font-size:17px}
+    .faq-q span:first-child{font-size:20px}
+    .faq-a p{font-size:16px;line-height:1.75}
+    .contact p{font-size:18px;line-height:1.68}
+    .field input,.field textarea{font-size:16px;padding:20px 18px}
+    .consent{font-size:12px}
+    .contact-link strong{font-size:18px}
+    footer{font-size:12px}
+
+    /* Case popup: larger reading scale + explicit neutral controls */
+    .case-modal-card{
+      width:min(1120px,100%);
+      max-height:min(860px,calc(100dvh - 36px));
+      overscroll-behavior:contain;
+      -webkit-overflow-scrolling:touch;
+    }
+    .case-modal-close{
+      color:var(--ink)!important;
+      background:rgba(246,244,238,.92);
+      -webkit-tap-highlight-color:transparent;
+    }
+    .case-modal-content{padding:52px 52px 42px}
+    .case-modal-content h2{font-size:clamp(42px,4.3vw,62px)}
+    .case-modal-intro{font-size:17px;line-height:1.72}
+    .case-meta strong{font-size:15px}
+    .case-meta small,.case-detail small,.case-result small{font-size:10px}
+    .case-detail p{font-size:15px;line-height:1.75}
+    .case-result strong{font-size:17px}
+    .case-modal-nav button{
+      color:var(--ink)!important;
+      background:rgba(255,255,255,.22);
+      font-size:13px;
+      min-height:44px;
+    }
+
+    /* Better scaling for common laptops / tablets */
+    @media (min-width:1500px){
+      .hero-grid{grid-template-columns:minmax(0,1.08fr) minmax(520px,.92fr)}
+      .hero-copy,.hero-visual{min-height:770px}
+      .section{padding:128px 0}
+      .cases-slide{grid-template-rows:370px 370px}
+    }
+
+    @media (max-width:1280px){
+      .wrap{width:min(100% - 44px,var(--content-max))}
+      .display{font-size:clamp(56px,7vw,98px)}
+      .section-title{font-size:clamp(46px,5.2vw,70px)}
+      .hero-grid{grid-template-columns:minmax(0,1fr) minmax(420px,.9fr)}
+      .hero-copy,.hero-visual{min-height:690px}
+      .hero-sub p{font-size:18px}
+      .situation h3{font-size:40px}
+    }
+
+    @media (max-width:1100px){
+      .wrap{width:min(100% - 40px,var(--content-max))}
+      .hero-grid{grid-template-columns:1fr}
+      .hero-copy{min-height:auto}
+      .hero-visual{min-height:640px}
+      .section-title{font-size:clamp(46px,7vw,68px)}
+      .lead{font-size:20px}
+      .process-aside p{max-width:650px}
+      .step h3{font-size:32px}
+      .step p{font-size:15px}
+      .case-modal-card{width:min(940px,100%)}
+      .case-modal-content{padding:42px 38px 34px}
+    }
+
+    @media (max-width:900px){
+      .section{padding:96px 0}
+      .hero-main .display{max-width:940px}
+      .hero-sub p{font-size:19px}
+      .situations{gap:14px}
+      .situation{padding:28px;min-height:320px}
+      .case-modal-grid{grid-template-columns:.82fr 1.18fr}
+      .case-modal-content h2{font-size:44px}
+      .case-result{grid-template-columns:1fr}
+    }
+
+    @media (max-width:760px){
+      body{font-size:16px;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+      .wrap{width:min(100% - 30px,var(--content-max))}
+      .section{padding:88px 0}
+      .display,.hero-main .display{font-size:clamp(52px,14.4vw,72px);line-height:.98}
+      .section-title{font-size:clamp(44px,11.5vw,58px);line-height:1.03}
+      .lead{font-size:19px;line-height:1.58}
+      .eyebrow{font-size:11px}
+      .btn{min-height:56px;font-size:14px;padding:0 21px}
+      .hero{padding-top:106px}
+      .hero-main{padding-top:48px}
+      .hero-sub p{font-size:18px;line-height:1.6}
+      .hero-visual{min-height:510px}
+      .visual-copy strong{font-size:36px}
+      .visual-copy span{font-size:13px;max-width:220px}
+      .trust-item{min-height:108px;padding:19px 14px}
+      .trust-item strong{font-size:31px}
+      .trust-item span{font-size:11px;max-width:130px}
+      .situation{min-height:310px;padding:25px}
+      .situation h3{font-size:38px;margin-top:52px}
+      .situation p{font-size:15px}
+      .process-aside p{font-size:17px}
+      .step{padding:25px 8px 25px 0}
+      .step h3{font-size:28px}
+      .step p{font-size:15px;line-height:1.65}
+      .case h3{font-size:36px}
+      .case p{font-size:14px}
+      .case-label{font-size:10px;line-height:1.25;max-width:calc(100% - 34px)}
+      .case-modal{
+        padding:max(8px,env(safe-area-inset-top)) 8px max(8px,env(safe-area-inset-bottom));
+        align-items:end;
+      }
+      .case-modal-card{
+        width:100%;
+        max-height:calc(100dvh - max(16px,env(safe-area-inset-top)) - max(16px,env(safe-area-inset-bottom)));
+        border-radius:28px 28px 20px 20px;
+      }
+      .case-modal-grid{grid-template-columns:1fr}
+      .case-modal-media{position:relative;min-height:285px;border-radius:28px 28px 0 0}
+      .case-modal-close{
+        right:max(12px,env(safe-area-inset-right));
+        top:max(12px,env(safe-area-inset-top));
+        width:44px;height:44px;font-size:22px;
+        color:#171916!important;
+        -webkit-text-fill-color:#171916!important;
+      }
+      .case-modal-content{padding:30px 22px calc(24px + env(safe-area-inset-bottom))}
+      .case-modal-content h2{font-size:40px;line-height:1.07;margin-right:24px}
+      .case-modal-intro{font-size:16px}
+      .case-meta{grid-template-columns:1fr 1fr;gap:12px}
+      .case-meta strong{font-size:14px}
+      .case-detail p{font-size:15px}
+      .case-result{grid-template-columns:1fr 1fr}
+      .case-result strong{font-size:16px}
+      .case-modal-nav{position:sticky;bottom:-1px;background:linear-gradient(180deg,rgba(246,244,238,0),var(--paper) 22%);padding-top:18px;padding-bottom:2px;z-index:3}
+      .case-modal-nav button{font-size:12px;color:#171916!important;-webkit-text-fill-color:#171916!important;background:#fff}
+      .payment-copy p{font-size:17px}
+      .payment-point{font-size:14px}
+      .faq-q span:first-child{font-size:18px}
+      .faq-a p{font-size:15px}
+      .contact p{font-size:17px}
+      .contact-link strong{font-size:17px}
+      .mobile-cta{bottom:max(10px,env(safe-area-inset-bottom));left:max(10px,env(safe-area-inset-left));right:max(10px,env(safe-area-inset-right))}
+    }
+
+    @media (max-width:430px){
+      .wrap{width:calc(100% - 24px)}
+      .display,.hero-main .display{font-size:clamp(48px,14vw,62px)}
+      .section-title{font-size:clamp(41px,11vw,50px)}
+      .hero-sub p{font-size:17px}
+      .hero-visual{min-height:475px;border-radius:25px}
+      .visual-copy strong{font-size:32px}
+      .trust-item strong{font-size:28px}
+      .situation h3{font-size:34px}
+      .cases-slide .case:first-child{min-height:460px}
+      .case,.cases-slide .case:first-child{min-height:360px}
+      .case h3{font-size:33px}
+      .case-modal-media{min-height:250px}
+      .case-modal-content{padding-left:18px;padding-right:18px}
+      .case-modal-content h2{font-size:36px}
+      .case-modal-media-copy strong{font-size:28px}
+      .case-meta{grid-template-columns:1fr}
+      .case-result{grid-template-columns:1fr}
+      .case-modal-nav{gap:7px}
+      .case-modal-nav button{padding:10px 8px;font-size:11px}
+      .contact h2{font-size:47px}
+    }
+
+    @media (max-width:375px){
+      .display,.hero-main .display{font-size:47px}
+      .section-title{font-size:40px}
+      .hero-chip{display:none}
+      .hero-visual{min-height:445px}
+      .visual-copy strong{font-size:30px}
+      .trust-item{padding:17px 10px}
+      .trust-item strong{font-size:26px}
+      .trust-item span{font-size:10px}
+      .situation h3{font-size:31px}
+      .step{grid-template-columns:34px 1fr 12px}
+      .step h3{font-size:26px}
+      .case-modal-content h2{font-size:33px}
+      .case-modal-nav button{font-size:10px}
+    }
+
+    @media (max-height:650px) and (orientation:landscape){
+      .case-modal{padding:6px}
+      .case-modal-card{max-height:calc(100dvh - 12px)}
+      .case-modal-grid{grid-template-columns:.8fr 1.2fr}
+      .case-modal-media{position:sticky;min-height:calc(100dvh - 12px);border-radius:26px 0 0 26px}
+      .case-modal-content{padding:30px 34px}
+    }
+
   </style>
 </head>
 <body>
@@ -408,7 +664,7 @@
           <div class="hero-main" data-reveal>
             <h1 class="display">Квартира с недостатками? <em>Разберёмся.</em></h1>
             <div class="hero-sub">
-              <p>Оценим ситуацию, зафиксируем недостатки и возьмём юридическую работу на себя — от претензии до исполнения решения.</p>
+              <p>Разберём документы и недостатки, объясним перспективу и возьмём юридическую работу на себя — от первой претензии до получения результата.</p>
               <div class="hero-ctas">
                 <button class="btn btn-dark interactive haptic quiz-open">Проверить ситуацию <span class="arrow">↗</span></button>
                 <a class="btn btn-light interactive haptic" href="https://api.whatsapp.com/send/?phone=89613709009" target="_blank" rel="noopener">WhatsApp <span class="arrow">↗</span></a>
@@ -446,7 +702,7 @@
             <div class="eyebrow">Ситуации</div>
             <h2 class="section-title">Начинаем не с закона, а с вашей проблемы.</h2>
           </div>
-          <p class="lead" data-reveal>Не нужно заранее понимать юридическую квалификацию. Выберите, что произошло — дальше мы разберём документы и перспективу требований.</p>
+          <p class="lead" data-reveal>Не нужно разбираться в статьях закона. Выберите, что произошло с квартирой — дальше мы проверим документы и объясним, какие действия имеют смысл.</p>
         </div>
 
         <div class="situations">
@@ -647,7 +903,7 @@
       <div class="case-modal-grid">
         <div class="case-modal-media"><img id="caseModalImage" src="" alt=""><span class="case-modal-label" id="caseModalLabel"></span><div class="case-modal-media-copy"><strong id="caseModalHero"></strong><span id="caseModalCourtShort"></span></div></div>
         <div class="case-modal-content">
-          <div class="eyebrow">Судебная практика</div><h2 id="caseModalTitle"></h2><p class="case-modal-intro" id="caseModalIntro"></p>
+          <div class="eyebrow">Реальное дело</div><h2 id="caseModalTitle"></h2><p class="case-modal-intro" id="caseModalIntro"></p>
           <div class="case-meta"><div><small>Дата</small><strong id="caseModalDate"></strong></div><div><small>Суд</small><strong id="caseModalCourt"></strong></div></div>
           <div class="case-detail"><small>Суть спора</small><p id="caseModalIssue"></p></div><div class="case-detail"><small>Решение суда</small><p id="caseModalDecision"></p></div>
           <div class="case-result" id="caseModalResult"></div>
