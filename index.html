@@ -1,0 +1,901 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#ece9e1" />
+  <meta name="description" content="Имущество и право — помощь в спорах с застройщиками в Уфе. Оценка ситуации, экспертиза, претензия, суд и получение компенсации." />
+  <title>Имущество и право — споры с застройщиками</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Prata&display=swap');
+
+    :root{
+      --bg:#ece9e1;
+      --paper:#f6f4ee;
+      --ink:#171916;
+      --muted:#73766e;
+      --line:rgba(23,25,22,.14);
+      --deep:#283b33;
+      --deep2:#1e3029;
+      --lime:#cdd8a5;
+      --white:#fff;
+      --shadow:0 20px 70px rgba(28,35,31,.12);
+      --radius:28px;
+      --ease:cubic-bezier(.16,1,.3,1);
+      --sans:"Manrope",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      --serif:"Prata",Georgia,serif;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;background:var(--bg)}
+    body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+    a{color:inherit;text-decoration:none}
+    button,input,textarea{font:inherit}
+    button,a,.interactive{-webkit-tap-highlight-color:transparent}
+    img{display:block;width:100%;height:100%;object-fit:cover}
+    ::selection{background:var(--deep);color:white}
+
+    .grain{position:fixed;inset:0;pointer-events:none;z-index:100;opacity:.045;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E")}
+
+    @media (pointer:fine){
+      html,body,body *{cursor:none!important}
+    }
+    .cursor-dot,.cursor-ring{position:fixed;left:0;top:0;pointer-events:none;z-index:9999;opacity:0;will-change:transform,width,height;border-radius:50%}
+    .cursor-dot{width:6px;height:6px;background:#079b42;margin:-3px 0 0 -3px;box-shadow:0 0 0 1px rgba(255,255,255,.28);transition:opacity .2s ease,transform .12s ease,background .25s ease}
+    .cursor-ring{width:34px;height:34px;margin:-17px 0 0 -17px;border:1px solid rgba(23,25,22,.28);background:rgba(246,244,238,.12);backdrop-filter:blur(2px);transition:opacity .2s ease,width .45s var(--ease),height .45s var(--ease),margin .45s var(--ease),border-radius .45s var(--ease),background .45s ease,border-color .45s ease}
+    body.cursor-ready .cursor-dot,body.cursor-ready .cursor-ring{opacity:1}
+    body.cursor-hover .cursor-ring{width:54px;height:54px;margin:-27px 0 0 -27px;background:rgba(7,155,66,.11);border-color:rgba(7,155,66,.24)}
+    body.cursor-hover .cursor-dot{background:#067a36;transform:scale(.7)}
+    body.cursor-text .cursor-ring{width:6px;height:28px;margin:-14px 0 0 -3px;border-radius:6px;background:rgba(7,155,66,.16);border-color:rgba(7,155,66,.35)}
+    body.cursor-text .cursor-dot{opacity:0}
+    body.cursor-down .cursor-ring{width:44px;height:44px;margin:-22px 0 0 -22px;background:rgba(7,155,66,.18)}
+
+    .wrap{width:min(1440px,calc(100% - 48px));margin:0 auto}
+    .section{padding:118px 0}
+    .eyebrow{display:flex;align-items:center;gap:12px;text-transform:uppercase;letter-spacing:.14em;font-size:11px;font-weight:700;color:var(--muted)}
+    .eyebrow:before{content:"";width:34px;height:1px;background:currentColor}
+    .display{font-family:var(--serif);font-weight:400;letter-spacing:-.035em;line-height:.98;margin:0;font-size:clamp(52px,7.3vw,116px)}
+    .section-title{font-family:var(--serif);font-weight:400;letter-spacing:-.035em;line-height:1.04;font-size:clamp(42px,5vw,76px);margin:22px 0 0}
+    .lead{font-size:clamp(18px,2vw,24px);line-height:1.5;color:#555a52;max-width:720px}
+    .small{font-size:13px;line-height:1.55;color:var(--muted)}
+
+    header{position:fixed;z-index:90;left:0;top:0;width:100%;padding:18px 0;transition:background .35s ease,backdrop-filter .35s ease,border-color .35s ease,transform .35s var(--ease);border-bottom:1px solid transparent}
+    header.scrolled{background:rgba(236,233,225,.82);backdrop-filter:blur(18px);border-color:var(--line)}
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{display:flex;align-items:center;gap:12px;font-size:13px;font-weight:700;letter-spacing:.02em;line-height:1.1}
+    .brand-mark{width:44px;height:44px;display:grid;place-items:center;flex:0 0 44px}
+    .brand-mark svg{width:42px;height:42px;overflow:visible}
+    .brand-mark .logo-panel,.brand-mark .logo-pixel{transition:transform .6s var(--ease),filter .35s ease}
+    .brand:hover .logo-left{transform:translateX(-1.6px)}
+    .brand:hover .logo-right{transform:translateX(1.6px)}
+    .brand:hover .logo-pixel:nth-of-type(1){transform:translate(-1px,-1px)}
+    .brand:hover .logo-pixel:nth-of-type(4){transform:translate(1px,1px)}
+    .brand-name{max-width:106px;font-size:12px;line-height:1.05}
+    .nav-links{display:flex;align-items:center;gap:30px;font-size:13px;font-weight:600}
+    .nav-links a{position:relative}
+    .nav-links a:after{content:"";position:absolute;left:0;right:100%;bottom:-7px;height:1px;background:var(--ink);transition:right .35s var(--ease)}
+    .nav-links a:hover:after{right:0}
+    .nav-actions{display:flex;align-items:center;gap:10px}
+
+    .btn{border:0;display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:54px;padding:0 21px;border-radius:999px;font-weight:700;font-size:13px;cursor:pointer;transition:transform .18s var(--ease),box-shadow .25s ease,background .25s ease,color .25s ease;border:1px solid transparent;position:relative;overflow:hidden;isolation:isolate}
+    .btn:before{content:"";position:absolute;inset:0;z-index:-1;transform:translateY(105%);transition:transform .45s var(--ease);border-radius:inherit}
+    .btn:hover:before{transform:none}
+    .btn:active{transform:scale(.965)}
+    .btn-dark{background:var(--deep);color:#fff;box-shadow:0 10px 30px rgba(40,59,51,.16)}
+    .btn-dark:before{background:#17271f}
+    .btn-light{background:rgba(255,255,255,.42);border-color:var(--line);color:var(--ink);backdrop-filter:blur(10px)}
+    .btn-light:before{background:#fff}
+    .btn-ghost{background:transparent;border-color:rgba(255,255,255,.28);color:white}
+    .btn-ghost:before{background:rgba(255,255,255,.1)}
+    .arrow{width:19px;height:19px;display:inline-grid;place-items:center;border-radius:50%;transition:transform .35s var(--ease)}
+    .btn:hover .arrow{transform:translate(3px,-1px)}
+
+    .menu-btn{display:none;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.35);cursor:pointer;position:relative}
+    .menu-btn i,.menu-btn:before{content:"";position:absolute;width:18px;height:1px;background:var(--ink);left:14px;transition:.3s var(--ease)}
+    .menu-btn:before{top:19px}.menu-btn i{top:27px}
+    .menu-btn.active:before{transform:translateY(4px) rotate(45deg)}
+    .menu-btn.active i{transform:translateY(-4px) rotate(-45deg)}
+
+    .hero{min-height:100svh;padding:142px 0 34px;display:flex;align-items:stretch;position:relative}
+    .hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(440px,.95fr);gap:26px;width:100%}
+    .hero-copy{display:flex;flex-direction:column;justify-content:space-between;padding:38px 0 18px;min-height:730px}
+    .hero-top{display:flex;justify-content:space-between;gap:25px;align-items:flex-start}
+    .hero-chip{display:inline-flex;align-items:center;gap:9px;font-size:12px;color:var(--muted);font-weight:600}
+    .pulse{width:8px;height:8px;border-radius:50%;background:#7e9a65;box-shadow:0 0 0 0 rgba(126,154,101,.5);animation:pulse 2.2s infinite}
+    @keyframes pulse{70%{box-shadow:0 0 0 8px rgba(126,154,101,0)}100%{box-shadow:0 0 0 0 rgba(126,154,101,0)}}
+    .hero-main{padding-top:50px}
+    .hero-main .display{max-width:870px}
+    .hero-main .display em{font-style:normal;color:var(--deep)}
+    .hero-sub{display:grid;grid-template-columns:1fr auto;align-items:end;gap:30px;margin-top:42px;padding-top:26px;border-top:1px solid var(--line)}
+    .hero-sub p{font-size:18px;line-height:1.5;color:#565b53;max-width:610px;margin:0}
+    .hero-ctas{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+
+    .hero-visual{position:relative;border-radius:38px;overflow:hidden;min-height:730px;background:#999;box-shadow:var(--shadow)}
+    .hero-visual img{transform:scale(1.04);transition:transform 1.2s var(--ease);filter:saturate(.72) contrast(.98) brightness(.91)}
+    .hero-visual:hover img{transform:scale(1)}
+    .hero-visual:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,19,14,.02) 35%,rgba(8,19,14,.72) 100%)}
+    .visual-badge{position:absolute;top:22px;right:22px;z-index:2;background:rgba(247,245,240,.88);backdrop-filter:blur(15px);border-radius:18px;padding:13px 16px;font-size:12px;font-weight:700;display:flex;gap:10px;align-items:center}
+    .visual-badge:before{content:"";width:8px;height:8px;background:#6f8e6a;border-radius:50%}
+    .measure{position:absolute;z-index:2;color:white;font-size:11px;letter-spacing:.08em;text-transform:uppercase;display:flex;gap:10px;align-items:center;opacity:.9}
+    .measure:after{content:"";display:block;width:72px;height:1px;background:rgba(255,255,255,.7)}
+    .m1{left:30px;top:33%}.m2{right:30px;top:53%;flex-direction:row-reverse}.m2:after{width:54px}
+    .visual-copy{position:absolute;z-index:2;left:30px;right:30px;bottom:29px;color:#fff;display:flex;align-items:end;justify-content:space-between;gap:24px}
+    .visual-copy strong{font-family:var(--serif);font-size:clamp(30px,3.5vw,52px);font-weight:400;line-height:1.06;max-width:500px}
+    .visual-copy span{font-size:12px;line-height:1.5;color:rgba(255,255,255,.7);max-width:150px;text-align:right}
+
+    .trustbar{padding:22px 0 0}
+    .trust-grid{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+    .trust-item{padding:24px 25px;border-right:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;align-items:end;min-height:112px}
+    .trust-item:last-child{border-right:0}
+    .trust-item strong{font-family:var(--serif);font-size:31px;font-weight:400;line-height:1}
+    .trust-item span{font-size:12px;color:var(--muted);line-height:1.35;text-align:right;max-width:120px}
+
+    .situations-head{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:end;margin-bottom:56px}
+    .situations-head .lead{justify-self:end;margin:0}
+    .situations{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+    .situation{min-height:340px;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:30px;position:relative;overflow:hidden;cursor:pointer;transition:transform .45s var(--ease),box-shadow .45s ease,background .3s ease}
+    .situation:hover{transform:translateY(-6px);box-shadow:var(--shadow);background:#f9f7f1}
+    .situation:active{transform:translateY(-2px) scale(.99)}
+    .situation-top{display:flex;justify-content:space-between;align-items:flex-start}
+    .index{font-size:11px;color:var(--muted);font-weight:700;letter-spacing:.08em}
+    .circle-arrow{width:43px;height:43px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:background .35s ease,color .35s ease,transform .35s var(--ease)}
+    .situation:hover .circle-arrow{background:var(--deep);color:white;transform:rotate(45deg)}
+    .situation h3{font-family:var(--serif);font-size:clamp(31px,3vw,48px);font-weight:400;line-height:1.08;margin:75px 0 18px;max-width:570px;letter-spacing:-.025em}
+    .situation p{font-size:14px;line-height:1.65;color:var(--muted);max-width:520px;margin:0}
+    .situation .ghost-no{position:absolute;right:-4px;bottom:-28px;font-family:var(--serif);font-size:155px;color:rgba(40,59,51,.045);line-height:1;pointer-events:none}
+
+    .dark-section{background:var(--deep);color:white;border-radius:42px;margin:0 18px;overflow:hidden;position:relative}
+    .dark-section .section{padding:110px 0}
+    .dark-section .eyebrow{color:rgba(255,255,255,.55)}
+    .dark-section .section-title{max-width:980px}
+    .process-grid{display:grid;grid-template-columns:.72fr 1.28fr;gap:70px;margin-top:80px}
+    .process-aside{position:sticky;top:130px;align-self:start}
+    .process-aside p{font-size:17px;line-height:1.6;color:rgba(255,255,255,.62);max-width:390px}
+    .process-list{position:relative;display:grid;gap:10px}
+    .step{display:grid;grid-template-columns:70px 1fr 30px;gap:20px;align-items:start;padding:28px 18px 28px 0;border:1px solid transparent;border-radius:22px;position:relative;overflow:hidden;opacity:0;transform:translate3d(0,24px,0);filter:blur(5px);transition:opacity 1.15s var(--ease),transform 1.15s var(--ease),filter 1.15s var(--ease),background .7s var(--ease),border-color .7s var(--ease),box-shadow .7s var(--ease)}
+    .step.process-visible{opacity:1;transform:none;filter:none}
+    .step:hover,.step.process-active{background:rgba(255,255,255,.045);border-color:rgba(255,255,255,.08);box-shadow:0 18px 42px rgba(0,0,0,.08);transform:translate3d(5px,0,0)}
+    .step .num{font-size:11px;color:rgba(255,255,255,.48);padding-top:8px;transition:color .55s ease,transform .7s var(--ease)}
+    .step h3{font-family:var(--serif);font-weight:400;font-size:30px;margin:0 0 9px;transition:transform .7s var(--ease),color .55s ease}
+    .step p{color:rgba(255,255,255,.58);font-size:14px;line-height:1.6;margin:0;max-width:600px;transition:color .55s ease}
+    .step .dot{width:10px;height:10px;border-radius:50%;background:rgba(205,216,165,.38);margin-top:10px;justify-self:end;position:relative;z-index:2;box-shadow:0 0 0 0 rgba(205,216,165,0);transition:transform .7s var(--ease),background .55s ease,box-shadow .7s ease}
+    .step:hover .dot,.step.process-active .dot{transform:scale(1.28);background:var(--lime);box-shadow:0 0 0 7px rgba(205,216,165,.08)}
+    .step:hover .num,.step.process-active .num{color:rgba(255,255,255,.82);transform:translateX(3px)}
+    .step:hover h3,.step.process-active h3{transform:translateX(3px);color:#f8f7f2}
+    .step:hover p,.step.process-active p{color:rgba(255,255,255,.7)}
+
+    .cases-head{display:flex;justify-content:space-between;gap:30px;align-items:end;margin-bottom:50px}
+    .cases-head .lead{margin:0;max-width:470px}
+    .cases-carousel{position:relative}
+    .cases-viewport{overflow:hidden;border-radius:var(--radius);touch-action:pan-y}
+    .cases-track{display:flex;will-change:transform;transition:transform .9s var(--ease)}
+    .cases-slide{min-width:100%;display:grid;grid-template-columns:1.15fr .85fr;grid-template-rows:340px 340px;gap:16px}
+    .case{position:relative;border-radius:var(--radius);overflow:hidden;background:#c9c7c0;isolation:isolate;cursor:pointer;transform:translateZ(0);transition:transform .55s var(--ease),box-shadow .55s var(--ease)}
+    .cases-slide .case:first-child{grid-row:1/3}
+    .case img{transition:transform 1s var(--ease),filter .7s ease;filter:saturate(.62) contrast(.98)}
+    .case:hover{transform:translateY(-3px);box-shadow:0 22px 52px rgba(31,39,34,.13)}
+    .case:hover img{transform:scale(1.045);filter:saturate(.74) contrast(1)}
+    .case:active{transform:scale(.992)}
+    .case:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 24%,rgba(10,15,12,.8) 100%);z-index:1}
+    .case-label{position:absolute;z-index:2;left:22px;top:22px;color:#fff;border:1px solid rgba(255,255,255,.34);background:rgba(10,15,12,.16);backdrop-filter:blur(12px);padding:9px 12px;border-radius:999px;font-size:10px;text-transform:uppercase;letter-spacing:.12em;font-weight:700}
+    .case-copy{position:absolute;z-index:2;left:25px;right:25px;bottom:25px;color:#fff;display:flex;align-items:end;justify-content:space-between;gap:18px}
+    .case h3{font-family:var(--serif);font-size:clamp(28px,3vw,46px);font-weight:400;line-height:1.08;margin:0 0 8px}
+    .case p{font-size:12px;color:rgba(255,255,255,.72);margin:0;max-width:440px;line-height:1.5}
+    .case .case-arrow{width:48px;height:48px;flex:0 0 48px;border-radius:50%;background:rgba(255,255,255,.12);backdrop-filter:blur(10px);display:grid;place-items:center;border:1px solid rgba(255,255,255,.25);transition:transform .5s var(--ease),background .35s ease,color .35s ease}
+    .case:hover .case-arrow{background:white;color:var(--ink);transform:rotate(45deg) scale(1.04)}
+    .cases-controls{display:flex;align-items:center;justify-content:space-between;gap:22px;margin-top:20px}
+    .cases-progress{display:flex;align-items:center;gap:14px;min-width:150px}
+    .cases-counter{font-family:var(--serif);font-size:19px;white-space:nowrap}.cases-counter span{font-size:30px}
+    .cases-dots{display:flex;align-items:center;gap:7px}
+    .cases-dot{width:7px;height:7px;border:0;border-radius:50%;padding:0;background:rgba(40,59,51,.2);cursor:pointer;transition:width .45s var(--ease),border-radius .45s var(--ease),background .45s ease}
+    .cases-dot.active{width:28px;border-radius:99px;background:var(--deep)}
+    .cases-arrows{display:flex;gap:8px}
+    .cases-arrow-btn{width:52px;height:52px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.35);display:grid;place-items:center;cursor:pointer;font-size:18px;transition:transform .3s var(--ease),background .35s ease,border-color .35s ease}
+    .cases-arrow-btn:hover{transform:scale(1.05);background:var(--paper);border-color:rgba(40,59,51,.25)}.cases-arrow-btn:active{transform:scale(.94)}
+
+    .case-modal{position:fixed;z-index:145;inset:0;display:grid;place-items:center;padding:18px;opacity:0;pointer-events:none;transition:opacity .4s ease}
+    .case-modal.open{opacity:1;pointer-events:auto}.case-modal-backdrop{position:absolute;inset:0;background:rgba(15,22,18,.62);backdrop-filter:blur(18px)}
+    .case-modal-card{position:relative;z-index:1;width:min(1060px,100%);max-height:min(830px,calc(100svh - 36px));overflow:auto;background:var(--paper);border-radius:34px;box-shadow:0 38px 120px rgba(0,0,0,.28);transform:translateY(34px) scale(.94);opacity:.2;transition:transform .7s var(--ease),opacity .55s ease}
+    .case-modal.open .case-modal-card{transform:none;opacity:1}.case-modal-card::-webkit-scrollbar{width:8px}.case-modal-card::-webkit-scrollbar-thumb{background:rgba(40,59,51,.18);border-radius:20px}
+    .case-modal-close{position:absolute;z-index:4;right:18px;top:18px;width:46px;height:46px;border:1px solid rgba(255,255,255,.35);border-radius:50%;background:rgba(246,244,238,.8);backdrop-filter:blur(14px);display:grid;place-items:center;font-size:20px;cursor:pointer;transition:transform .35s var(--ease),background .35s ease}.case-modal-close:hover{transform:rotate(90deg);background:#fff}
+    .case-modal-grid{display:grid;grid-template-columns:.9fr 1.1fr;min-height:690px}.case-modal-media{position:sticky;top:0;min-height:690px;overflow:hidden;border-radius:34px 0 0 34px;background:#c6c7c1}
+    .case-modal-media img{position:absolute;inset:0;transform:scale(1.08);filter:saturate(.65) contrast(.98);transition:transform 1.1s var(--ease)}.case-modal.open .case-modal-media img{transform:scale(1)}.case-modal-media:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,16,13,.02),rgba(10,16,13,.56))}
+    .case-modal-label{position:absolute;z-index:2;left:24px;top:24px;color:#fff;border:1px solid rgba(255,255,255,.34);background:rgba(10,15,12,.16);backdrop-filter:blur(12px);padding:9px 12px;border-radius:999px;font-size:10px;text-transform:uppercase;letter-spacing:.12em;font-weight:700}
+    .case-modal-media-copy{position:absolute;z-index:2;left:28px;right:28px;bottom:28px;color:#fff}.case-modal-media-copy strong{font-family:var(--serif);font-weight:400;font-size:36px;line-height:1.08;display:block;margin-bottom:8px}.case-modal-media-copy span{font-size:12px;color:rgba(255,255,255,.72);line-height:1.5}
+    .case-modal-content{padding:48px 48px 38px;transition:opacity .28s ease,transform .45s var(--ease)}.case-modal-card.switching .case-modal-content{opacity:.18;transform:translateX(10px)}.case-modal-card.switching .case-modal-media img{transform:scale(1.035)}.case-modal-content .eyebrow{margin-bottom:19px}.case-modal-content h2{font-family:var(--serif);font-size:clamp(38px,4vw,58px);font-weight:400;letter-spacing:-.035em;line-height:1.05;margin:0 50px 18px 0}.case-modal-intro{font-size:15px;line-height:1.7;color:#62665f;margin:0 0 28px}
+    .case-meta{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:28px}.case-meta div{display:grid;gap:4px}.case-meta small{text-transform:uppercase;letter-spacing:.1em;font-size:9px;color:var(--muted);font-weight:700}.case-meta strong{font-size:13px;line-height:1.4}
+    .case-detail{padding:18px 0;border-bottom:1px solid var(--line)}.case-detail:last-of-type{border-bottom:0}.case-detail small{display:block;text-transform:uppercase;letter-spacing:.1em;font-size:9px;color:var(--muted);font-weight:700;margin-bottom:8px}.case-detail p{margin:0;font-size:13px;line-height:1.72;color:#62665f}
+    .case-result{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:24px}.case-result div{padding:15px;border:1px solid var(--line);border-radius:16px;background:#fff}.case-result small{display:block;font-size:9px;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);margin-bottom:6px}.case-result strong{font-size:15px;line-height:1.35}
+    .case-modal-nav{display:flex;justify-content:space-between;gap:10px;margin-top:26px}.case-modal-nav button{border:1px solid var(--line);background:transparent;border-radius:999px;padding:11px 15px;font-size:11px;font-weight:700;cursor:pointer;transition:background .3s ease,transform .25s var(--ease)}.case-modal-nav button:hover{background:#fff}.case-modal-nav button:active{transform:scale(.96)}
+
+    .payment{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:stretch}
+    .payment-copy{background:var(--paper);border:1px solid var(--line);border-radius:36px;padding:50px;display:flex;flex-direction:column;justify-content:space-between;min-height:620px}
+    .payment-copy h2{font-family:var(--serif);font-size:clamp(46px,5vw,76px);font-weight:400;letter-spacing:-.035em;line-height:1.02;margin:24px 0}
+    .payment-copy p{font-size:16px;line-height:1.65;color:var(--muted);max-width:590px}
+    .payment-points{display:grid;gap:0;margin-top:40px;border-top:1px solid var(--line)}
+    .payment-point{display:flex;justify-content:space-between;gap:15px;padding:17px 0;border-bottom:1px solid var(--line);font-size:13px}
+    .payment-point span:last-child{color:var(--muted);text-align:right}
+    .payment-visual{border-radius:36px;overflow:hidden;position:relative;min-height:620px}
+    .payment-visual img{filter:saturate(.68) contrast(.98)}
+    .payment-visual:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,15,12,.06),rgba(10,15,12,.42))}
+    .payment-quote{position:absolute;z-index:2;left:32px;right:32px;bottom:32px;background:rgba(246,244,238,.9);backdrop-filter:blur(14px);padding:24px;border-radius:22px}
+    .payment-quote strong{font-family:var(--serif);font-weight:400;font-size:27px;line-height:1.2;display:block;margin-bottom:11px}
+    .payment-quote span{font-size:12px;color:var(--muted)}
+
+    .faq-grid{display:grid;grid-template-columns:.75fr 1.25fr;gap:75px;margin-top:60px}
+    .faq-aside{position:sticky;top:130px;align-self:start}
+    .faq-aside p{font-size:15px;line-height:1.65;color:var(--muted);max-width:390px}
+    .accordion{border-top:1px solid var(--line)}
+    .faq-item{border-bottom:1px solid var(--line)}
+    .faq-q{width:100%;border:0;background:none;text-align:left;padding:25px 0;display:grid;grid-template-columns:1fr 34px;gap:20px;align-items:center;cursor:pointer;color:var(--ink)}
+    .faq-q span:first-child{font-size:18px;font-weight:600;line-height:1.35}
+    .plus{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);position:relative;transition:transform .35s var(--ease),background .35s ease}
+    .plus:before,.plus:after{content:"";position:absolute;left:9px;right:9px;top:15px;height:1px;background:var(--ink)}
+    .plus:after{transform:rotate(90deg);transition:transform .35s var(--ease)}
+    .faq-item.open .plus{transform:rotate(90deg);background:var(--deep)}
+    .faq-item.open .plus:before,.faq-item.open .plus:after{background:white}
+    .faq-item.open .plus:after{transform:rotate(0)}
+    .faq-a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s var(--ease)}
+    .faq-a>div{overflow:hidden}
+    .faq-a p{padding:0 60px 25px 0;margin:0;color:var(--muted);line-height:1.7;font-size:14px}
+    .faq-item.open .faq-a{grid-template-rows:1fr}
+
+    .contact-shell{background:#d7dfbd;border-radius:42px;margin:0 18px 18px;overflow:hidden}
+    .contact{padding:92px 0 42px}
+    .contact-top{display:grid;grid-template-columns:1.1fr .9fr;gap:70px;align-items:start}
+    .contact h2{font-family:var(--serif);font-size:clamp(48px,6.2vw,92px);font-weight:400;line-height:.98;letter-spacing:-.04em;margin:20px 0 35px;max-width:900px}
+    .contact p{font-size:16px;color:#58604e;line-height:1.6;max-width:620px}
+    .form-card{background:rgba(246,244,238,.78);backdrop-filter:blur(13px);border:1px solid rgba(23,25,22,.1);border-radius:28px;padding:24px}
+    .field{position:relative;margin-bottom:10px}
+    .field input,.field textarea{width:100%;border:1px solid var(--line);background:rgba(255,255,255,.42);border-radius:16px;padding:18px 16px;color:var(--ink);outline:0;transition:border-color .25s ease,background .25s ease,box-shadow .25s ease}
+    .field textarea{min-height:112px;resize:vertical}
+    .field input:focus,.field textarea:focus{border-color:rgba(40,59,51,.55);background:white;box-shadow:0 0 0 4px rgba(40,59,51,.05)}
+    .consent{display:grid;grid-template-columns:18px 1fr;gap:10px;align-items:start;margin:14px 2px 18px;font-size:11px;color:var(--muted);line-height:1.5}
+    .consent input{margin-top:2px;accent-color:var(--deep)}
+    .form-card .btn{width:100%}
+    .contact-links{display:grid;grid-template-columns:repeat(3,1fr);margin-top:80px;border-top:1px solid rgba(23,25,22,.16)}
+    .contact-link{padding:26px 24px 14px 0;border-right:1px solid rgba(23,25,22,.16);min-height:108px}
+    .contact-link:last-child{border-right:0;padding-left:24px}.contact-link:nth-child(2){padding-left:24px}
+    .contact-link small{display:block;color:#697058;margin-bottom:9px;font-size:10px;text-transform:uppercase;letter-spacing:.12em;font-weight:700}
+    .contact-link strong{font-size:16px;line-height:1.4;font-weight:700}
+    footer{display:flex;justify-content:space-between;gap:30px;margin-top:46px;padding-top:24px;border-top:1px solid rgba(23,25,22,.15);font-size:11px;color:#697058;line-height:1.55}
+    footer .credits{text-align:right;max-width:470px}
+
+    .legal-link{border:0;background:none;padding:0;color:inherit;text-decoration:underline;text-decoration-color:rgba(23,25,22,.25);text-underline-offset:4px;cursor:pointer}
+    .legal-link:hover{text-decoration-color:currentColor}
+    .legal-modal{position:fixed;z-index:140;inset:0;display:grid;place-items:center;padding:18px;opacity:0;pointer-events:none;transition:opacity .35s ease}
+    .legal-modal.open{opacity:1;pointer-events:auto}
+    .legal-backdrop{position:absolute;inset:0;background:rgba(17,24,20,.48);backdrop-filter:blur(16px)}
+    .legal-card{position:relative;z-index:1;width:min(790px,100%);max-height:min(820px,calc(100svh - 36px));overflow:auto;background:rgba(242,240,234,.96);border:1px solid rgba(255,255,255,.35);border-radius:30px;padding:34px;box-shadow:0 34px 110px rgba(0,0,0,.2);transform:translateY(18px) scale(.985);transition:transform .55s var(--ease)}
+    .legal-modal.open .legal-card{transform:none}
+    .legal-card::-webkit-scrollbar{width:8px}.legal-card::-webkit-scrollbar-thumb{background:rgba(40,59,51,.18);border-radius:20px}
+    .legal-close{position:sticky;float:right;top:0;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:rgba(246,244,238,.8);backdrop-filter:blur(10px);font-size:20px;display:grid;place-items:center;z-index:3}
+    .legal-kicker{text-transform:uppercase;letter-spacing:.12em;font-size:10px;font-weight:700;color:var(--muted);margin-bottom:14px}
+    .legal-card h2{font-family:var(--serif);font-size:clamp(34px,5vw,54px);font-weight:400;line-height:1.05;margin:0 55px 20px 0}
+    .legal-card h3{font-size:15px;margin:28px 0 10px}
+    .legal-card p,.legal-card li{font-size:13px;line-height:1.72;color:#62665f}
+    .legal-card ul{padding-left:20px}
+    .legal-meta{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:22px 0;padding:15px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+    .legal-meta span{font-size:11px;color:var(--muted)}
+    .cookie-note{position:fixed;z-index:130;left:18px;bottom:18px;width:min(470px,calc(100% - 36px));background:rgba(246,244,238,.91);backdrop-filter:blur(20px);border:1px solid rgba(23,25,22,.12);border-radius:22px;padding:18px;box-shadow:0 20px 60px rgba(23,25,22,.16);display:grid;grid-template-columns:1fr auto;gap:14px 18px;align-items:center;opacity:0;transform:translateY(18px);pointer-events:none;transition:opacity .55s var(--ease),transform .55s var(--ease)}
+    .cookie-note.show{opacity:1;transform:none;pointer-events:auto}
+    .cookie-note p{margin:0;font-size:12px;line-height:1.55;color:#62665f}
+    .cookie-actions{display:flex;gap:8px;align-items:center}
+    .cookie-actions button{min-height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.42);font-size:11px;font-weight:700}
+    .cookie-actions .cookie-ok{background:var(--deep);color:#fff;border-color:var(--deep)}
+
+    .mobile-cta{display:none;position:fixed;z-index:80;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));background:rgba(246,244,238,.87);backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:999px;padding:5px;box-shadow:0 14px 45px rgba(23,25,22,.16)}
+    .mobile-cta .btn{width:100%;min-height:50px}
+
+    .drawer{position:fixed;z-index:85;inset:0;background:var(--bg);padding:105px 24px 30px;transform:translateY(-104%);transition:transform .7s var(--ease);display:flex;flex-direction:column;justify-content:space-between}
+    .drawer.open{transform:none}
+    .drawer nav{display:grid;gap:10px}
+    .drawer nav a{font-family:var(--serif);font-size:44px;line-height:1.1;padding:7px 0}
+    .drawer-bottom{display:grid;gap:10px;font-size:14px}
+
+    .modal{position:fixed;z-index:120;inset:0;display:grid;place-items:center;padding:20px;pointer-events:none;opacity:0;transition:opacity .3s ease}
+    .modal.open{pointer-events:auto;opacity:1}
+    .modal-backdrop{position:absolute;inset:0;background:rgba(9,16,12,.65);backdrop-filter:blur(12px)}
+    .modal-card{width:min(720px,100%);max-height:min(780px,calc(100svh - 40px));overflow:auto;background:var(--paper);border-radius:30px;position:relative;z-index:1;padding:30px;transform:translateY(22px) scale(.98);transition:transform .5s var(--ease);box-shadow:0 30px 110px rgba(0,0,0,.28)}
+    .modal.open .modal-card{transform:none}
+    .modal-close{position:absolute;right:20px;top:20px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:transparent;cursor:pointer;font-size:20px}
+    .quiz-progress{height:3px;background:rgba(23,25,22,.08);border-radius:99px;overflow:hidden;margin-bottom:30px}
+    .quiz-progress i{display:block;height:100%;width:33%;background:var(--deep);transition:width .45s var(--ease)}
+    .quiz-step{display:none}.quiz-step.active{display:block;animation:stepIn .45s var(--ease)}
+    @keyframes stepIn{from{opacity:0;transform:translateX(12px)}to{opacity:1;transform:none}}
+    .quiz-step h3{font-family:var(--serif);font-size:38px;font-weight:400;line-height:1.12;margin:7px 55px 24px 0}
+    .answers{display:grid;gap:9px}
+    .answer{border:1px solid var(--line);border-radius:16px;background:#fff;padding:17px 18px;text-align:left;cursor:pointer;font-weight:600;transition:background .25s ease,border-color .25s ease,transform .18s var(--ease);display:flex;justify-content:space-between;gap:12px}
+    .answer:hover{background:#f0eee7;border-color:rgba(40,59,51,.35)}
+    .answer:active{transform:scale(.985)}
+    .quiz-back{margin-top:16px;border:0;background:transparent;padding:8px 0;color:var(--muted);cursor:pointer;font-weight:600}
+    .quiz-final{display:grid;gap:10px}
+    .quiz-final input{width:100%;border:1px solid var(--line);background:white;border-radius:16px;padding:17px;outline:0}
+    .quiz-final .btn{width:100%;margin-top:8px}
+
+    .toast{position:fixed;z-index:150;left:50%;bottom:25px;transform:translate(-50%,20px);background:var(--ink);color:white;border-radius:999px;padding:13px 18px;font-size:12px;opacity:0;pointer-events:none;transition:.35s var(--ease)}
+    .toast.show{opacity:1;transform:translate(-50%,0)}
+
+    [data-reveal]{opacity:0;transform:translateY(28px);transition:opacity .85s var(--ease),transform .85s var(--ease)}
+    [data-reveal].visible{opacity:1;transform:none}
+
+    @media(max-width:1100px){
+      .nav-links{display:none}.menu-btn{display:block}.nav-actions .btn{display:none}
+      .hero-grid{grid-template-columns:1fr}.hero-copy{min-height:auto;padding-bottom:4px}.hero-visual{min-height:650px}.hero-main{padding-top:70px}.hero-sub{grid-template-columns:1fr}.hero-ctas{justify-content:flex-start}
+      .trust-grid{grid-template-columns:repeat(2,1fr)}.trust-item:nth-child(2){border-right:0}.trust-item:nth-child(-n+2){border-bottom:1px solid var(--line)}
+      .situations-head{grid-template-columns:1fr}.situations-head .lead{justify-self:start}.process-grid,.faq-grid{grid-template-columns:1fr}.process-aside,.faq-aside{position:static}.payment{grid-template-columns:1fr}.contact-top{grid-template-columns:1fr}.contact-links{grid-template-columns:1fr}.contact-link,.contact-link:nth-child(2),.contact-link:last-child{padding:20px 0;border-right:0;border-bottom:1px solid rgba(23,25,22,.16)}.contact-link:last-child{border-bottom:0}
+    }
+
+    @media(max-width:760px){
+      body{padding-bottom:76px}.wrap{width:min(100% - 28px,1440px)}.section{padding:84px 0}.dark-section{margin:0 8px;border-radius:30px}.dark-section .section{padding:78px 0}.contact-shell{margin:0 8px 8px;border-radius:30px}.contact{padding:78px 0 30px}
+      header{padding:12px 0}.brand-mark{width:34px;height:34px}.brand{font-size:12px}
+      .hero{padding:104px 0 20px;min-height:auto}.hero-main{padding-top:54px}.hero-main .display{font-size:clamp(49px,15vw,74px)}.hero-top{align-items:center}.hero-chip{font-size:11px}.hero-copy{padding-top:10px}.hero-sub{margin-top:32px;padding-top:20px}.hero-sub p{font-size:15px}.hero-ctas .btn-light{display:none}.hero-visual{min-height:535px;border-radius:28px}.visual-badge{top:15px;right:15px}.measure{font-size:9px}.m1{left:18px}.m2{right:18px}.visual-copy{left:20px;right:20px;bottom:20px;align-items:start;flex-direction:column}.visual-copy strong{font-size:34px}.visual-copy span{text-align:left}
+      .trustbar{padding-top:15px}.trust-grid{grid-template-columns:1fr 1fr}.trust-item{padding:18px 12px;min-height:96px;align-items:start;flex-direction:column}.trust-item strong{font-size:27px}.trust-item span{text-align:left;font-size:10px}.trust-item:nth-child(odd){border-right:1px solid var(--line)}
+      .situations-head{gap:24px;margin-bottom:34px}.situations{grid-template-columns:1fr}.situation{min-height:290px;padding:23px}.situation h3{margin-top:57px;font-size:36px}.situation .ghost-no{font-size:120px}.section-title{font-size:43px}.lead{font-size:16px}
+      .process-grid{gap:42px;margin-top:52px}.step{grid-template-columns:40px 1fr 16px;gap:12px;padding:22px 10px 22px 0;border-radius:18px}.step h3{font-size:25px}.step p{font-size:13px}.step:hover,.step.process-active{transform:none}.cookie-note{left:10px;right:10px;bottom:86px;width:auto;grid-template-columns:1fr}.cookie-actions{justify-content:flex-end}.legal-card{padding:24px 18px;border-radius:24px}.legal-meta{grid-template-columns:1fr}
+      .cases-head{align-items:start;flex-direction:column;margin-bottom:32px}.cases-slide{grid-template-columns:1fr;grid-template-rows:none}.case,.cases-slide .case:first-child{grid-row:auto;min-height:390px}.cases-slide .case:first-child{min-height:500px}.case h3{font-size:34px}.case-copy{left:20px;right:20px;bottom:20px}.case-label{left:17px;top:17px}.cases-controls{margin-top:16px}.cases-progress{min-width:0}.cases-counter{font-size:15px}.cases-counter span{font-size:24px}.cases-arrow-btn{width:46px;height:46px}.case-modal{padding:8px}.case-modal-card{border-radius:26px;max-height:calc(100svh - 16px)}.case-modal-grid{grid-template-columns:1fr;min-height:0}.case-modal-media{position:relative;min-height:310px;border-radius:26px 26px 0 0}.case-modal-content{padding:28px 20px 24px}.case-modal-content h2{font-size:38px;margin-right:30px}.case-meta{grid-template-columns:1fr}.case-result{grid-template-columns:1fr}.case-modal-close{right:12px;top:12px;width:42px;height:42px}.case-modal-media-copy strong{font-size:30px}.case-modal-nav button{flex:1;padding-left:9px;padding-right:9px}
+      .payment-copy{padding:28px;min-height:520px;border-radius:28px}.payment-copy h2{font-size:48px}.payment-visual{min-height:510px;border-radius:28px}.payment-quote{left:18px;right:18px;bottom:18px;padding:19px}.payment-quote strong{font-size:23px}
+      .faq-grid{gap:35px;margin-top:42px}.faq-q span:first-child{font-size:16px}.faq-a p{padding-right:15px}
+      .contact h2{font-size:51px}.form-card{padding:16px;border-radius:24px}.contact-links{margin-top:55px}footer{flex-direction:column}.credits{text-align:left!important}
+      .mobile-cta{display:block}.cursor-dot,.cursor-ring{display:none}
+      .modal-card{padding:23px 18px;border-radius:25px}.quiz-step h3{font-size:31px}.modal-close{right:14px;top:14px}
+    }
+
+    @media(hover:none){.cursor-dot,.cursor-ring{display:none}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}[data-reveal]{opacity:1;transform:none}.hero-visual img,.case img{transform:none!important}}
+  </style>
+</head>
+<body>
+  <div class="grain"></div>
+  <div class="cursor-dot"></div><div class="cursor-ring"></div>
+
+  <header id="header">
+    <div class="wrap nav">
+      <a class="brand interactive" href="#top" aria-label="Имущество и право — наверх">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 52 52" role="img">
+            <g fill="none" fill-rule="evenodd">
+              <path class="logo-panel logo-left" d="M5 8.7 22.8 0v26.7L5 37.4V8.7Z" fill="#079B42"/>
+              <path class="logo-panel logo-left" d="m7.8 10.2 11.9-5.8v20.7L7.8 32.2v-22Z" fill="#2CB235"/>
+              <path class="logo-panel logo-right" d="M28.4 0 47 9.4v28L28.4 26.7V0Z" fill="#079B42"/>
+              <path class="logo-panel logo-right" d="m31.4 4.6 12.5 6.3v21.1l-12.5-7.3V4.6Z" fill="#25AD34"/>
+              <rect class="logo-pixel" x="21" y="41" width="4" height="4" rx=".4" fill="#079B42"/>
+              <rect class="logo-pixel" x="27" y="41" width="4" height="4" rx=".4" fill="#079B42"/>
+              <rect class="logo-pixel" x="21" y="47" width="4" height="4" rx=".4" fill="#079B42"/>
+              <rect class="logo-pixel" x="27" y="47" width="4" height="4" rx=".4" fill="#079B42"/>
+            </g>
+          </svg>
+        </span>
+        <span class="brand-name">Имущество<br>и право</span>
+      </a>
+      <nav class="nav-links" aria-label="Основная навигация">
+        <a class="interactive" href="#situations">С чем помогаем</a>
+        <a class="interactive" href="#process">Как работаем</a>
+        <a class="interactive" href="#cases">Практика</a>
+        <a class="interactive" href="#faq">Вопросы</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn btn-dark interactive haptic" href="tel:+79613709009">+7 (961) 370-90-09 <span class="arrow">↗</span></a>
+        <button class="menu-btn interactive haptic" id="menuBtn" aria-label="Открыть меню" aria-expanded="false"><i></i></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="drawer" id="drawer" aria-hidden="true">
+    <nav>
+      <a href="#situations" class="drawer-link haptic">С чем помогаем</a>
+      <a href="#process" class="drawer-link haptic">Как работаем</a>
+      <a href="#cases" class="drawer-link haptic">Практика</a>
+      <a href="#faq" class="drawer-link haptic">Вопросы</a>
+      <a href="#contact" class="drawer-link haptic">Контакты</a>
+    </nav>
+    <div class="drawer-bottom">
+      <a href="tel:+79613709009">+7 (961) 370-90-09</a>
+      <a href="mailto:im.pravo@mail.ru">im.pravo@mail.ru</a>
+      <span>Уфа, ул. Менделеева 137/4, 3 этаж</span>
+    </div>
+  </div>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <div class="hero-top" data-reveal>
+            <div class="eyebrow">Споры с застройщиками</div>
+            <div class="hero-chip"><i class="pulse"></i> Уфа · консультации открыты</div>
+          </div>
+
+          <div class="hero-main" data-reveal>
+            <h1 class="display">Квартира с недостатками? <em>Разберёмся.</em></h1>
+            <div class="hero-sub">
+              <p>Оценим ситуацию, зафиксируем недостатки и возьмём юридическую работу на себя — от претензии до исполнения решения.</p>
+              <div class="hero-ctas">
+                <button class="btn btn-dark interactive haptic quiz-open">Проверить ситуацию <span class="arrow">↗</span></button>
+                <a class="btn btn-light interactive haptic" href="https://api.whatsapp.com/send/?phone=89613709009" target="_blank" rel="noopener">WhatsApp <span class="arrow">↗</span></a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual" data-reveal data-parallax=".06">
+          <img src="https://images.unsplash.com/photo-1768321915878-84ae4e46f943?auto=format&fit=crop&fm=jpg&q=82&w=1800" alt="Квартира на этапе строительных работ" loading="eager" />
+          <div class="visual-badge">Осмотр · экспертиза · право</div>
+          <span class="measure m1">проверка геометрии</span>
+          <span class="measure m2">фиксация дефектов</span>
+          <div class="visual-copy">
+            <strong>Защищаем не квадратные метры, а ваше право на качество.</strong>
+            <span>Без аванса за юридическую работу*</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap trustbar" data-reveal>
+      <div class="trust-grid">
+        <div class="trust-item"><strong>15+</strong><span>лет юридической практики</span></div>
+        <div class="trust-item"><strong>0 ₽</strong><span>аванс за работу юриста*</span></div>
+        <div class="trust-item"><strong>01→04</strong><span>полный цикл по делу</span></div>
+        <div class="trust-item"><strong>Уфа</strong><span>офис и очная работа</span></div>
+      </div>
+    </div>
+
+    <section class="section" id="situations">
+      <div class="wrap">
+        <div class="situations-head">
+          <div data-reveal>
+            <div class="eyebrow">Ситуации</div>
+            <h2 class="section-title">Начинаем не с закона, а с вашей проблемы.</h2>
+          </div>
+          <p class="lead" data-reveal>Не нужно заранее понимать юридическую квалификацию. Выберите, что произошло — дальше мы разберём документы и перспективу требований.</p>
+        </div>
+
+        <div class="situations">
+          <article class="situation interactive haptic quiz-open" data-problem="Строительные недостатки" data-reveal>
+            <div class="situation-top"><span class="index">01 / ДЕФЕКТЫ</span><span class="circle-arrow">↗</span></div>
+            <h3>Нашли недостатки после приёмки</h3>
+            <p>Окна, стены, стяжка, вентиляция, промерзание, отделка и другие дефекты. Поможем зафиксировать нарушения и определить дальнейшие требования.</p>
+            <span class="ghost-no">01</span>
+          </article>
+          <article class="situation interactive haptic quiz-open" data-problem="Просрочка передачи" data-reveal>
+            <div class="situation-top"><span class="index">02 / СРОКИ</span><span class="circle-arrow">↗</span></div>
+            <h3>Застройщик задержал передачу квартиры</h3>
+            <p>Проверим договор, даты и действующее регулирование. Подготовим претензию и расчёт требований применительно к вашей ситуации.</p>
+            <span class="ghost-no">02</span>
+          </article>
+          <article class="situation interactive haptic quiz-open" data-problem="Не устраняют недостатки" data-reveal>
+            <div class="situation-top"><span class="index">03 / РЕМОНТ</span><span class="circle-arrow">↗</span></div>
+            <h3>Недостатки обещали устранить, но ничего не меняется</h3>
+            <p>Разберём переписку и сроки, оценим необходимые доказательства и возьмём коммуникацию с застройщиком на себя.</p>
+            <span class="ghost-no">03</span>
+          </article>
+          <article class="situation interactive haptic quiz-open" data-problem="Несоответствие площади" data-reveal>
+            <div class="situation-top"><span class="index">04 / ПЛОЩАДЬ</span><span class="circle-arrow">↗</span></div>
+            <h3>Фактическая площадь отличается от договора</h3>
+            <p>Проверим условия ДДУ и документы обмеров, объясним, есть ли основания для денежных требований и как их заявить.</p>
+            <span class="ghost-no">04</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="dark-section" id="process">
+      <div class="section">
+        <div class="wrap">
+          <div data-reveal>
+            <div class="eyebrow">Процесс</div>
+            <h2 class="section-title">Вам не нужно становиться юристом, чтобы защитить свою квартиру.</h2>
+          </div>
+          <div class="process-grid">
+            <aside class="process-aside" data-reveal>
+              <p>Сложный юридический процесс сводим к четырём понятным этапам. На каждом этапе вы знаете, что происходит и зачем.</p>
+              <button class="btn btn-ghost interactive haptic quiz-open" style="margin-top:20px">Начать с оценки <span class="arrow">↗</span></button>
+            </aside>
+            <div class="process-list">
+              <article class="step"><span class="num">01</span><div><h3>Смотрим документы и квартиру</h3><p>Разбираем ДДУ, акт, переписку и обстоятельства. При необходимости организуем осмотр и фиксацию недостатков.</p></div><i class="dot"></i></article>
+              <article class="step"><span class="num">02</span><div><h3>Формируем доказательства</h3><p>Определяем, какие документы и экспертные материалы нужны именно для вашей ситуации.</p></div><i class="dot"></i></article>
+              <article class="step"><span class="num">03</span><div><h3>Берём юридическую работу на себя</h3><p>Готовим претензию и, если требуется, иск. Представляем ваши интересы в судебном процессе.</p></div><i class="dot"></i></article>
+              <article class="step"><span class="num">04</span><div><h3>Доводим до исполнения</h3><p>Получаем исполнительные документы и сопровождаем этап фактического исполнения решения.</p></div><i class="dot"></i></article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="cases">
+      <div class="wrap">
+        <div class="cases-head">
+          <div data-reveal><div class="eyebrow">Практика</div><h2 class="section-title">Доказательства важнее обещаний.</h2></div>
+          <p class="lead" data-reveal>Несколько примеров из судебной практики компании. Клиенты в материалах обезличены, а суммы и результаты приведены по решениям судов.</p>
+        </div>
+
+        <div class="cases-carousel" data-reveal>
+          <div class="cases-viewport" id="casesViewport">
+            <div class="cases-track" id="casesTrack">
+              <div class="cases-slide">
+                <article class="case interactive haptic" data-case="0" tabindex="0" role="button"><img src="https://images.unsplash.com/photo-1768321903466-313ed74cbb62?auto=format&fit=crop&fm=jpg&q=80&w=1600" alt="Квартира со строительными недостатками" loading="lazy"><span class="case-label">09.06.2021 · строительные недостатки</span><div class="case-copy"><div><h3>151 425 ₽ + неустойка</h3><p>Стоимость устранения недостатков, неустойка, штраф, компенсация и судебные расходы.</p></div><span class="case-arrow">↗</span></div></article>
+                <article class="case interactive haptic" data-case="1" tabindex="0" role="button"><img src="https://images.unsplash.com/photo-1781512436292-f2687f67f605?auto=format&fit=crop&fm=jpg&q=80&w=1200" alt="Современный жилой дом" loading="lazy"><span class="case-label">01.06.2021 · площадь квартиры</span><div class="case-copy"><div><h3>86 673 ₽ за разницу площади</h3><p>Компенсация разницы площади, неустойка, штраф и сопутствующие расходы.</p></div><span class="case-arrow">↗</span></div></article>
+                <article class="case interactive haptic" data-case="2" tabindex="0" role="button"><img src="https://images.unsplash.com/photo-1768321901750-f7b96d774456?auto=format&fit=crop&fm=jpg&q=80&w=1200" alt="Новостройка" loading="lazy"><span class="case-label">11.02.2021 · срок передачи</span><div class="case-copy"><div><h3>200 000 ₽ неустойки</h3><p>Просрочка передачи объекта: неустойка, штраф и компенсация морального вреда.</p></div><span class="case-arrow">↗</span></div></article>
+              </div>
+              <div class="cases-slide">
+                <article class="case interactive haptic" data-case="3" tabindex="0" role="button"><img src="https://images.unsplash.com/photo-1768321901750-f7b96d774456?auto=format&fit=crop&fm=jpg&q=80&w=1600" alt="Квартира на этапе ремонта" loading="lazy"><span class="case-label">28.07.2020 · строительные недостатки</span><div class="case-copy"><div><h3>165 070 ₽ на устранение</h3><p>Недостатки квартиры, неустойка, экспертиза, представитель и штраф.</p></div><span class="case-arrow">↗</span></div></article>
+                <article class="case interactive haptic" data-case="4" tabindex="0" role="button"><img src="https://images.unsplash.com/photo-1768321903466-313ed74cbb62?auto=format&fit=crop&fm=jpg&q=80&w=1200" alt="Строительная экспертиза" loading="lazy"><span class="case-label">08.07.2020 · недостатки + сроки</span><div class="case-copy"><div><h3>265 526 ₽ на недостатки</h3><p>Также взысканы неустойка, штраф, компенсация морального вреда и расходы.</p></div><span class="case-arrow">↗</span></div></article>
+                <article class="case interactive haptic" data-case="5" tabindex="0" role="button"><img src="https://images.unsplash.com/photo-1781512436292-f2687f67f605?auto=format&fit=crop&fm=jpg&q=80&w=1200" alt="Жилой комплекс" loading="lazy"><span class="case-label">18.05.2020 · неустойка по ДДУ</span><div class="case-copy"><div><h3>340 000 ₽ неустойки</h3><p>Штраф, моральный вред и расходы на юридические услуги.</p></div><span class="case-arrow">↗</span></div></article>
+              </div>
+              <div class="cases-slide">
+                <article class="case interactive haptic" data-case="6" tabindex="0" role="button"><img src="https://images.unsplash.com/photo-1781512436292-f2687f67f605?auto=format&fit=crop&fm=jpg&q=80&w=1600" alt="Многоквартирный жилой дом" loading="lazy"><span class="case-label">16.08.2019 · просрочка передачи</span><div class="case-copy"><div><h3>343 000 ₽ неустойки</h3><p>Суд также взыскал штраф за неудовлетворение требований добровольно.</p></div><span class="case-arrow">↗</span></div></article>
+                <article class="case interactive haptic" data-case="7" tabindex="0" role="button"><img src="https://images.unsplash.com/photo-1768321903466-313ed74cbb62?auto=format&fit=crop&fm=jpg&q=80&w=1200" alt="Строительные работы в квартире" loading="lazy"><span class="case-label">29.05.2019 · сроки + недостатки</span><div class="case-copy"><div><h3>247 797 ₽ за просрочку</h3><p>Плюс стоимость устранения недостатков, дополнительная неустойка и штраф.</p></div><span class="case-arrow">↗</span></div></article>
+                <article class="case interactive haptic" data-case="8" tabindex="0" role="button"><img src="https://images.unsplash.com/photo-1768321901750-f7b96d774456?auto=format&fit=crop&fm=jpg&q=80&w=1200" alt="Осмотр квартиры" loading="lazy"><span class="case-label">04.10.2018 · дефекты квартиры</span><div class="case-copy"><div><h3>248 943 ₽ убытков</h3><p>Дополнительно взысканы неустойка, экспертные расходы, штраф и компенсация.</p></div><span class="case-arrow">↗</span></div></article>
+              </div>
+            </div>
+          </div>
+          <div class="cases-controls">
+            <div class="cases-progress"><div class="cases-counter"><span id="casesCurrent">01</span> / 03</div><div class="cases-dots"><button class="cases-dot active haptic" data-slide="0" aria-label="Первая группа"></button><button class="cases-dot haptic" data-slide="1" aria-label="Вторая группа"></button><button class="cases-dot haptic" data-slide="2" aria-label="Третья группа"></button></div></div>
+            <div class="cases-arrows"><button class="cases-arrow-btn interactive haptic" id="casesPrev" aria-label="Предыдущие кейсы">←</button><button class="cases-arrow-btn interactive haptic" id="casesNext" aria-label="Следующие кейсы">→</button></div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:10px">
+      <div class="wrap payment">
+        <div class="payment-copy" data-reveal>
+          <div>
+            <div class="eyebrow">Оплата</div>
+            <h2>Без аванса за работу юриста.</h2>
+            <p>Схему оплаты объясняем до начала работы и фиксируем условия заранее. Важно отдельно обозначить, какие сопутствующие расходы возможны в конкретном деле.</p>
+          </div>
+          <div class="payment-points">
+            <div class="payment-point"><span>Первая консультация</span><span>по текущему сайту — бесплатно</span></div>
+            <div class="payment-point"><span>Юридическая работа</span><span>без аванса*</span></div>
+            <div class="payment-point"><span>Экспертиза и расходы</span><span>уточняются до старта</span></div>
+          </div>
+        </div>
+        <div class="payment-visual" data-reveal>
+          <img src="https://images.unsplash.com/photo-1768321915878-84ae4e46f943?auto=format&fit=crop&fm=jpg&q=76&w=1500" alt="Недвижимость на этапе осмотра" loading="lazy" />
+          <div class="payment-quote"><strong>Сначала понимаете условия. Потом принимаете решение.</strong><span>Без скрытых формулировок в интерфейсе и мелкого рекламного текста.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="wrap">
+        <div data-reveal><div class="eyebrow">FAQ</div><h2 class="section-title">Вопросы, которые обычно задают до обращения.</h2></div>
+        <div class="faq-grid">
+          <aside class="faq-aside" data-reveal><p>Ответы здесь сформулированы осторожно: итог зависит от документов, даты правоотношений, характера недостатков и действующей редакции законодательства.</p></aside>
+          <div class="accordion" data-reveal>
+            <div class="faq-item"><button class="faq-q haptic"><span>Я уже подписал акт приёма-передачи. Обращаться поздно?</span><span class="plus"></span></button><div class="faq-a"><div><p>Сам факт подписания акта не означает автоматически, что все возможные требования утрачены. Нужно посмотреть документы, дату передачи и характер недостатков. На консультации юрист оценит именно вашу ситуацию.</p></div></div></div>
+            <div class="faq-item"><button class="faq-q haptic"><span>Нужно ли мне самому ходить в суд?</span><span class="plus"></span></button><div class="faq-a"><div><p>Цель сопровождения — максимально снять процессуальную нагрузку с клиента. Конкретный порядок участия зависит от дела и оформленных полномочий представителя.</p></div></div></div>
+            <div class="faq-item"><button class="faq-q haptic"><span>Какие документы подготовить для первой оценки?</span><span class="plus"></span></button><div class="faq-a"><div><p>Обычно полезны ДДУ, акт передачи, переписка с застройщиком, фотографии недостатков и имеющиеся экспертные документы. Если чего-то нет, это можно обсудить на первичной консультации.</p></div></div></div>
+            <div class="faq-item"><button class="faq-q haptic"><span>Сколько можно взыскать с застройщика?</span><span class="plus"></span></button><div class="faq-a"><div><p>Универсальной суммы нет. Она зависит от обстоятельств, доказательств и применимого регулирования. Поэтому на сайте не обещаем фиксированную выплату до изучения документов.</p></div></div></div>
+            <div class="faq-item"><button class="faq-q haptic"><span>Сколько времени занимает дело?</span><span class="plus"></span></button><div class="faq-a"><div><p>Срок зависит от досудебной стадии, необходимости экспертизы, загруженности суда, поведения сторон и дальнейшего исполнения. После анализа документов можно дать более предметный ориентир.</p></div></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-shell" id="contact">
+      <div class="wrap contact">
+        <div class="contact-top">
+          <div data-reveal>
+            <div class="eyebrow">Первый шаг</div>
+            <h2>Покажите ситуацию юристу.</h2>
+            <p>Оставьте контакты и коротко опишите проблему. Юрист посмотрит ситуацию и свяжется с вами удобным способом.</p>
+          </div>
+          <form class="form-card" id="leadForm" data-reveal>
+            <div class="field"><input id="name" autocomplete="name" placeholder="Ваше имя" required /></div>
+            <div class="field"><input id="phone" autocomplete="tel" inputmode="tel" placeholder="Номер телефона" required /></div>
+            <div class="field"><textarea id="message" placeholder="Коротко: что произошло?"></textarea></div>
+            <label class="consent"><input type="checkbox" required /><span>Даю согласие на обработку персональных данных и подтверждаю, что ознакомился с <button class="legal-link policy-open" type="button">Политикой обработки персональных данных</button>.</span></label>
+            <button class="btn btn-dark haptic interactive" type="submit">Получить оценку ситуации <span class="arrow">↗</span></button>
+          </form>
+        </div>
+        <div class="contact-links" data-reveal>
+          <a class="contact-link interactive haptic" href="tel:+79613709009"><small>Телефон</small><strong>+7 (961) 370-90-09</strong></a>
+          <a class="contact-link interactive haptic" href="mailto:im.pravo@mail.ru"><small>Почта</small><strong>im.pravo@mail.ru</strong></a>
+          <div class="contact-link"><small>Офис</small><strong>г. Уфа, ул. Менделеева 137/4, 3 этаж</strong></div>
+        </div>
+        <footer>
+          <span>© <span id="year"></span> Имущество и право.</span>
+          <span class="credits"><button class="legal-link policy-open" type="button">Политика обработки персональных данных</button> · <button class="legal-link cookies-open" type="button">Cookie</button> · Условия оплаты определяются договором.</span>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <div class="legal-modal" id="policyModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="policyTitle">
+    <div class="legal-backdrop"></div>
+    <article class="legal-card">
+      <button class="legal-close haptic" type="button" aria-label="Закрыть">×</button>
+      <div class="legal-kicker">Конфиденциальность</div>
+      <h2 id="policyTitle">Политика обработки персональных данных</h2>
+      <div class="legal-meta"><span>Оператор: «Имущество и право»</span><span>Контакт: im.pravo@mail.ru</span></div>
+      <p>Настоящая Политика определяет порядок обработки и защиты персональных данных посетителей сайта и лиц, направляющих обращения через формы связи.</p>
+      <h3>1. Какие данные могут обрабатываться</h3>
+      <p>Имя, номер телефона, адрес электронной почты, содержание обращения, а также технические данные, необходимые для корректной работы сайта.</p>
+      <h3>2. Цели обработки</h3>
+      <ul><li>обработка обращений и обратная связь;</li><li>подготовка первичной оценки ситуации;</li><li>исполнение договорных и законных обязанностей;</li><li>обеспечение работоспособности и безопасности сайта.</li></ul>
+      <h3>3. Основания и срок обработки</h3>
+      <p>Данные обрабатываются на основании согласия пользователя и в иных случаях, предусмотренных законодательством Российской Федерации. Срок хранения определяется целью обработки, требованиями закона и необходимостью защиты законных интересов сторон.</p>
+      <h3>4. Передача данных</h3>
+      <p>Персональные данные не передаются третьим лицам без законного основания. При использовании внешних сервисов связи информация может обрабатываться соответствующим сервисом по его правилам.</p>
+      <h3 id="cookiesPolicy">5. Cookie и локальное хранилище</h3>
+      <p>Сайт использует только технические средства хранения, необходимые для работы интерфейса и запоминания выбора в уведомлении о cookie. Маркетинговые и рекламные cookie в этой версии сайта не используются.</p>
+      <h3>6. Права пользователя</h3>
+      <p>Пользователь может запросить сведения об обработке своих данных, их уточнение, ограничение обработки или удаление в случаях, предусмотренных законом, а также отозвать согласие, направив обращение на электронную почту оператора.</p>
+      <h3>7. Защита данных</h3>
+      <p>Оператор принимает необходимые организационные и технические меры для защиты персональных данных от неправомерного доступа, изменения, раскрытия или уничтожения.</p>
+      <h3>8. Обратная связь</h3>
+      <p>По вопросам обработки персональных данных можно обратиться по адресу: im.pravo@mail.ru.</p>
+    </article>
+  </div>
+
+  <div class="cookie-note" id="cookieNote" role="status" aria-live="polite">
+    <p>Используем только технические cookie и локальное хранилище, чтобы сайт работал корректно и запоминал ваш выбор.</p>
+    <div class="cookie-actions">
+      <button class="cookies-open haptic" type="button">Подробнее</button>
+      <button class="cookie-ok haptic" type="button">Хорошо</button>
+    </div>
+  </div>
+
+  <div class="mobile-cta"><button class="btn btn-dark haptic quiz-open">Проверить ситуацию <span class="arrow">↗</span></button></div>
+
+  <div class="case-modal" id="caseModal" aria-hidden="true">
+    <div class="case-modal-backdrop"></div>
+    <div class="case-modal-card" role="dialog" aria-modal="true" aria-labelledby="caseModalTitle">
+      <button class="case-modal-close haptic" type="button" aria-label="Закрыть">×</button>
+      <div class="case-modal-grid">
+        <div class="case-modal-media"><img id="caseModalImage" src="" alt=""><span class="case-modal-label" id="caseModalLabel"></span><div class="case-modal-media-copy"><strong id="caseModalHero"></strong><span id="caseModalCourtShort"></span></div></div>
+        <div class="case-modal-content">
+          <div class="eyebrow">Судебная практика</div><h2 id="caseModalTitle"></h2><p class="case-modal-intro" id="caseModalIntro"></p>
+          <div class="case-meta"><div><small>Дата</small><strong id="caseModalDate"></strong></div><div><small>Суд</small><strong id="caseModalCourt"></strong></div></div>
+          <div class="case-detail"><small>Суть спора</small><p id="caseModalIssue"></p></div><div class="case-detail"><small>Решение суда</small><p id="caseModalDecision"></p></div>
+          <div class="case-result" id="caseModalResult"></div>
+          <div class="case-modal-nav"><button class="haptic" id="caseModalPrev">← Предыдущее дело</button><button class="haptic" id="caseModalNext">Следующее дело →</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="quiz" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Оценка ситуации">
+    <div class="modal-backdrop"></div>
+    <div class="modal-card">
+      <button class="modal-close haptic" aria-label="Закрыть">×</button>
+      <div class="quiz-progress"><i id="quizProgress"></i></div>
+      <div class="quiz-step active" data-step="1">
+        <div class="eyebrow">Шаг 1 из 3</div>
+        <h3>Что произошло с квартирой?</h3>
+        <div class="answers">
+          <button class="answer haptic" data-value="Строительные недостатки">Нашли строительные недостатки <span>↗</span></button>
+          <button class="answer haptic" data-value="Просрочка передачи">Задержали передачу квартиры <span>↗</span></button>
+          <button class="answer haptic" data-value="Не устраняют недостатки">Не устраняют выявленные дефекты <span>↗</span></button>
+          <button class="answer haptic" data-value="Несоответствие площади">Не совпадает площадь <span>↗</span></button>
+          <button class="answer haptic" data-value="Другое">Другая ситуация <span>↗</span></button>
+        </div>
+      </div>
+      <div class="quiz-step" data-step="2">
+        <div class="eyebrow">Шаг 2 из 3</div>
+        <h3>Квартира уже передана вам?</h3>
+        <div class="answers">
+          <button class="answer haptic" data-value="Да, акт подписан">Да, акт подписан <span>↗</span></button>
+          <button class="answer haptic" data-value="Нет, ещё не передана">Нет, ещё не передана <span>↗</span></button>
+          <button class="answer haptic" data-value="Есть спор по акту">Есть спор по акту / замечаниям <span>↗</span></button>
+        </div>
+        <button class="quiz-back haptic">← Назад</button>
+      </div>
+      <div class="quiz-step" data-step="3">
+        <div class="eyebrow">Шаг 3 из 3</div>
+        <h3>Куда отправить первичную оценку?</h3>
+        <div class="quiz-final">
+          <input id="quizName" placeholder="Ваше имя" autocomplete="name" />
+          <input id="quizPhone" placeholder="Номер телефона" autocomplete="tel" inputmode="tel" />
+          <button class="btn btn-dark haptic" id="quizSend">Продолжить в WhatsApp <span class="arrow">↗</span></button>
+          <p class="small">Нажатие откроет WhatsApp с уже заполненным описанием ситуации. Ничего автоматически не отправляется.</p>
+        </div>
+        <button class="quiz-back haptic">← Назад</button>
+      </div>
+    </div>
+  </div>
+  <div class="toast" id="toast">Открываем WhatsApp…</div>
+
+  <script>
+    (() => {
+      const $ = (s,root=document)=>root.querySelector(s);
+      const $$ = (s,root=document)=>[...root.querySelectorAll(s)];
+      const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const touch = matchMedia('(hover:none)').matches;
+
+      // Header
+      const header = $('#header');
+      const onScroll = () => header.classList.toggle('scrolled', scrollY > 22);
+      onScroll(); addEventListener('scroll', onScroll, {passive:true});
+
+      // Mobile menu
+      const menuBtn=$('#menuBtn'), drawer=$('#drawer');
+      const toggleMenu=(open=!drawer.classList.contains('open'))=>{
+        drawer.classList.toggle('open',open); menuBtn.classList.toggle('active',open);
+        drawer.setAttribute('aria-hidden',String(!open)); menuBtn.setAttribute('aria-expanded',String(open));
+        document.body.style.overflow=open?'hidden':'';
+      };
+      menuBtn.addEventListener('click',()=>toggleMenu());
+      $$('.drawer-link').forEach(a=>a.addEventListener('click',()=>toggleMenu(false)));
+
+      // Haptics: supported in some mobile browsers (notably Android Chromium). iOS Safari may ignore vibrate().
+      const haptic=(pattern=10)=>{ if('vibrate' in navigator){ try{ navigator.vibrate(pattern); }catch(e){} } };
+      document.addEventListener('pointerdown',e=>{ if(e.target.closest('.haptic')) haptic(9); },{passive:true});
+
+      // Fully custom desktop cursor
+      if(!touch){
+        const dot=$('.cursor-dot'), ring=$('.cursor-ring');
+        let tx=-100,ty=-100,rx=-100,ry=-100;
+        addEventListener('mousemove',e=>{tx=e.clientX;ty=e.clientY;document.body.classList.add('cursor-ready')},{passive:true});
+        const loop=()=>{
+          rx+=(tx-rx)*.15; ry+=(ty-ry)*.15;
+          dot.style.transform=`translate3d(${tx}px,${ty}px,0)`;
+          ring.style.transform=`translate3d(${rx}px,${ry}px,0)`;
+          requestAnimationFrame(loop);
+        }; loop();
+        document.addEventListener('mouseover',e=>{
+          document.body.classList.toggle('cursor-hover',!!e.target.closest('a,button,.interactive'));
+          document.body.classList.toggle('cursor-text',!!e.target.closest('input,textarea'));
+        });
+        document.addEventListener('pointerdown',()=>document.body.classList.add('cursor-down'));
+        document.addEventListener('pointerup',()=>document.body.classList.remove('cursor-down'));
+        document.addEventListener('mouseleave',()=>document.body.classList.remove('cursor-ready'));
+        document.addEventListener('mouseenter',()=>document.body.classList.add('cursor-ready'));
+      }
+
+      // Reveal
+      if(reduceMotion) $$('#top [data-reveal]').forEach(el=>el.classList.add('visible'));
+      else {
+        const io=new IntersectionObserver(entries=>entries.forEach(en=>{if(en.isIntersecting){en.target.classList.add('visible');io.unobserve(en.target)}}),{threshold:.12,rootMargin:'0px 0px -5%'});
+        $$('[data-reveal]').forEach(el=>io.observe(el));
+      }
+
+      // Process: smooth staggered entrance and a subtle active state — without progress lines
+      const processSteps=$$('.process-list .step');
+      const processList=$('.process-list');
+      if(processSteps.length){
+        if(reduceMotion){ processSteps.forEach(el=>el.classList.add('process-visible')); }
+        else{
+          const pio=new IntersectionObserver(entries=>entries.forEach(en=>{
+            if(en.isIntersecting){
+              const i=processSteps.indexOf(en.target);
+              setTimeout(()=>en.target.classList.add('process-visible'),Math.max(0,i)*120);
+              pio.unobserve(en.target);
+            }
+          }),{threshold:.16,rootMargin:'0px 0px -8%'});
+          processSteps.forEach(el=>pio.observe(el));
+        }
+        let processTick=false;
+        const updateProcess=()=>{
+          if(!processList) return;
+          const r=processList.getBoundingClientRect();
+          let active=0, best=Infinity;
+          processSteps.forEach((el,i)=>{
+            const er=el.getBoundingClientRect();
+            const d=Math.abs((er.top+er.height*.45)-innerHeight*.5);
+            if(d<best){best=d;active=i;}
+          });
+          processSteps.forEach((el,i)=>el.classList.toggle('process-active',i===active && r.bottom>0 && r.top<innerHeight));
+        };
+        const onProcessScroll=()=>{if(!processTick){requestAnimationFrame(()=>{updateProcess();processTick=false});processTick=true}};
+        updateProcess(); addEventListener('scroll',onProcessScroll,{passive:true}); addEventListener('resize',onProcessScroll,{passive:true});
+      }
+
+      // Gentle parallax
+      if(!reduceMotion && !touch){
+        const pars=$$('[data-parallax]');
+        let ticking=false;
+        addEventListener('scroll',()=>{if(!ticking){requestAnimationFrame(()=>{pars.forEach(el=>{const r=el.getBoundingClientRect();const speed=+el.dataset.parallax||.04;if(r.bottom>0&&r.top<innerHeight) el.style.transform=`translate3d(0,${(r.top-innerHeight*.5)*speed}px,0)`});ticking=false});ticking=true}}, {passive:true});
+      }
+
+      // Судебная практика: карусель + подробный popup
+      const caseData = [
+        {date:'09 июня 2021',label:'строительные недостатки',court:'Кировский районный суд г. Уфы',hero:'151 425 ₽ + неустойка',title:'Недостатки выполненных работ',intro:'Спор с НО «ФРЖС РБ» по стоимости устранения строительных недостатков и защите прав потребителя.',issue:'Клиент просил взыскать стоимость устранения недостатков, неустойку, штраф, компенсацию морального вреда и расходы.',decision:'Требования удовлетворены частично. В пользу клиента взысканы стоимость устранения недостатков 151 425,60 ₽, неустойка 151 425,60 ₽, дальнейшая неустойка до исполнения решения, компенсация морального вреда, штраф и расходы.',results:[['Недостатки','151 425,60 ₽'],['Неустойка','151 425,60 ₽'],['Штраф','153 925,60 ₽'],['Досудебная оценка','15 000 ₽']],image:'https://images.unsplash.com/photo-1768321903466-313ed74cbb62?auto=format&fit=crop&fm=jpg&q=80&w=1600'},
+        {date:'01 июня 2021',label:'площадь квартиры',court:'Кировский районный суд г. Уфы',hero:'86 673 ₽ за разницу площади',title:'Фактическая площадь меньше проектной',intro:'Спор с НО «ФРЖС РБ» о взыскании разницы между фактической и проектной площадью квартиры.',issue:'Клиент требовал вернуть часть уплаченной стоимости квартиры из-за расхождения площади, а также взыскать неустойку, штраф, моральный вред и расходы.',decision:'Требования удовлетворены частично. Суд взыскал 86 673,80 ₽ разницы стоимости, 84 073,59 ₽ неустойки, 87 373,70 ₽ штрафа, компенсацию морального вреда и расходы.',results:[['Разница площади','86 673,80 ₽'],['Неустойка','84 073,59 ₽'],['Штраф','87 373,70 ₽'],['Моральный вред','4 000 ₽']],image:'https://images.unsplash.com/photo-1781512436292-f2687f67f605?auto=format&fit=crop&fm=jpg&q=80&w=1600'},
+        {date:'11 февраля 2021',label:'срок передачи',court:'Кировский районный суд г. Уфы Республики Башкортостан',hero:'200 000 ₽ неустойки',title:'Нарушен срок передачи квартиры',intro:'Спор с ООО «Высотка» по просрочке передачи объекта долевого строительства.',issue:'Клиент просил взыскать неустойку за просрочку передачи объекта, продолжить её начисление до фактического исполнения обязательства, а также взыскать моральный вред и штраф.',decision:'Иск удовлетворён частично. Взыскано 200 000 ₽ неустойки, установлено дальнейшее начисление 487,81 ₽ в день, а также взысканы 5 000 ₽ морального вреда и 102 500 ₽ штрафа.',results:[['Неустойка','200 000 ₽'],['Далее','487,81 ₽ / день'],['Штраф','102 500 ₽'],['Моральный вред','5 000 ₽']],image:'https://images.unsplash.com/photo-1768321901750-f7b96d774456?auto=format&fit=crop&fm=jpg&q=80&w=1600'},
+        {date:'28 июля 2020',label:'строительные недостатки',court:'Кировский районный суд г. Уфы Республики Башкортостан',hero:'165 070 ₽ на устранение',title:'Недостатки выявлены в ходе эксплуатации',intro:'Спор с ООО «Специализированный застройщик «МК-Ситистрой» после выявления дефектов в квартире.',issue:'Независимая экспертиза оценила устранение недостатков в 271 788,55 ₽. Клиент также заявил требования о неустойке, расходах, моральном вреде и штрафе.',decision:'Суд удовлетворил требования частично и взыскал 165 070,03 ₽ стоимости устранения недостатков, 3 401 ₽ неустойки с дальнейшим начислением, 20 000 ₽ экспертизы, 20 000 ₽ услуг представителя, 1 037 ₽ нотариальных расходов, 1 000 ₽ морального вреда и 84 685 ₽ штрафа.',results:[['Недостатки','165 070,03 ₽'],['Штраф','84 685 ₽'],['Экспертиза','20 000 ₽'],['Представитель','20 000 ₽']],image:'https://images.unsplash.com/photo-1768321901750-f7b96d774456?auto=format&fit=crop&fm=jpg&q=80&w=1600'},
+        {date:'08 июля 2020',label:'недостатки + сроки',court:'Дёмский районный суд г. Уфы',hero:'265 526 ₽ на недостатки',title:'Недостатки и неустойка по ДДУ',intro:'Спор с ООО «Крона» по договору участия в долевом строительстве.',issue:'Клиент требовал неустойку и соразмерное уменьшение цены договора из-за необходимости устранения выявленных недостатков, а также моральный вред, штраф и судебные расходы.',decision:'Суд взыскал 150 000 ₽ неустойки, 265 526 ₽ в счёт уменьшения цены договора, 5 000 ₽ морального вреда, 210 263 ₽ штрафа и 10 000 ₽ юридических расходов.',results:[['Недостатки','265 526 ₽'],['Неустойка','150 000 ₽'],['Штраф','210 263 ₽'],['Юр. услуги','10 000 ₽']],image:'https://images.unsplash.com/photo-1768321903466-313ed74cbb62?auto=format&fit=crop&fm=jpg&q=80&w=1600'},
+        {date:'18 мая 2020',label:'неустойка по ДДУ',court:'Кировский районный суд г. Уфы Республики Башкортостан',hero:'340 000 ₽ неустойки',title:'Взыскание неустойки с застройщика',intro:'Спор с ООО «Герал» по требованиям, связанным с долевым строительством.',issue:'Клиент просил взыскать 506 493 ₽ неустойки, штраф, моральный вред и стоимость юридических услуг.',decision:'Требования удовлетворены частично. Суд взыскал 340 000 ₽ неустойки, 5 000 ₽ морального вреда, 172 500 ₽ штрафа и 10 000 ₽ расходов на юридические услуги.',results:[['Неустойка','340 000 ₽'],['Штраф','172 500 ₽'],['Моральный вред','5 000 ₽'],['Юр. услуги','10 000 ₽']],image:'https://images.unsplash.com/photo-1781512436292-f2687f67f605?auto=format&fit=crop&fm=jpg&q=80&w=1600'},
+        {date:'16 августа 2019',label:'просрочка передачи',court:'Кировский районный суд г. Уфы Республики Башкортостан',hero:'343 000 ₽ неустойки',title:'Квартира не передана в установленный срок',intro:'Спор с ООО «Герал» о взыскании неустойки по договору участия в долевом строительстве.',issue:'После просрочки передачи квартиры клиент направил претензию, которая осталась без удовлетворения, и заявил требование о взыскании 686 584,08 ₽ неустойки и штрафа.',decision:'Суд удовлетворил иск частично и взыскал 343 000 ₽ неустойки за период просрочки и 171 500 ₽ штрафа.',results:[['Неустойка','343 000 ₽'],['Штраф','171 500 ₽']],image:'https://images.unsplash.com/photo-1781512436292-f2687f67f605?auto=format&fit=crop&fm=jpg&q=80&w=1600'},
+        {date:'29 мая 2019',label:'сроки + недостатки',court:'Калининский районный суд г. Уфы Республики Башкортостан',hero:'247 797 ₽ за просрочку',title:'Просрочка передачи и недостатки объекта',intro:'Спор с МУП «Служба заказчика и технического надзора» городского округа г. Уфа Республики Башкортостан.',issue:'Клиенты заявили требования о неустойке за просрочку передачи, стоимости устранения недостатков, отдельной неустойке за нарушение срока устранения недостатков, расходах и штрафе.',decision:'Иск удовлетворён частично. Взысканы 247 797,88 ₽ неустойки за просрочку передачи, 108 001 ₽ стоимости устранения недостатков, 108 001 ₽ неустойки за нарушение срока их устранения, 5 000 ₽ морального вреда и 234 399,94 ₽ штрафа.',results:[['Просрочка','247 797,88 ₽'],['Недостатки','108 001 ₽'],['Неустойка по дефектам','108 001 ₽'],['Штраф','234 399,94 ₽']],image:'https://images.unsplash.com/photo-1768321903466-313ed74cbb62?auto=format&fit=crop&fm=jpg&q=80&w=1600'},
+        {date:'04 октября 2018',label:'дефекты квартиры',court:'Орджоникидзевский районный суд г. Уфы Республики Башкортостан',hero:'248 943 ₽ убытков',title:'Строительные дефекты квартиры',intro:'Спор с МУП «Инвестиционно-строительный комитет городского округа город Уфа Республики Башкортостан».',issue:'Стоимость устранения недостатков оценивалась в 348 900 ₽. Претензия клиента о добровольном устранении недостатков осталась без удовлетворения.',decision:'Суд удовлетворил требования частично и взыскал 248 943,42 ₽ убытков, 100 000 ₽ неустойки, 1 000 ₽ морального вреда, 30 000 ₽ расходов на эксперта, 10 000 ₽ юридических расходов и 90 000 ₽ штрафа.',results:[['Убытки','248 943,42 ₽'],['Неустойка','100 000 ₽'],['Эксперт','30 000 ₽'],['Штраф','90 000 ₽']],image:'https://images.unsplash.com/photo-1768321901750-f7b96d774456?auto=format&fit=crop&fm=jpg&q=80&w=1600'}
+      ];
+
+      const casesTrack=$('#casesTrack'), casesViewport=$('#casesViewport'), caseDots=$$('.cases-dot'), caseSlides=$$('.cases-slide');
+      let caseSlide=0;
+      const showCaseSlide=n=>{
+        caseSlide=(n+caseSlides.length)%caseSlides.length;
+        casesTrack.style.transform=`translate3d(${-caseSlide*100}%,0,0)`;
+        caseDots.forEach((d,i)=>d.classList.toggle('active',i===caseSlide));
+        $('#casesCurrent').textContent=String(caseSlide+1).padStart(2,'0');
+        haptic(7);
+      };
+      $('#casesPrev')?.addEventListener('click',()=>showCaseSlide(caseSlide-1));
+      $('#casesNext')?.addEventListener('click',()=>showCaseSlide(caseSlide+1));
+      caseDots.forEach(d=>d.addEventListener('click',()=>showCaseSlide(+d.dataset.slide)));
+      let swipeStart=0, swipeY=0;
+      casesViewport?.addEventListener('pointerdown',e=>{swipeStart=e.clientX;swipeY=e.clientY},{passive:true});
+      casesViewport?.addEventListener('pointerup',e=>{const dx=e.clientX-swipeStart,dy=e.clientY-swipeY;if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.2)showCaseSlide(caseSlide+(dx<0?1:-1))},{passive:true});
+
+      const caseModal=$('#caseModal'); let activeCase=0;
+      const fillCaseModal=i=>{
+        activeCase=(i+caseData.length)%caseData.length; const c=caseData[activeCase];
+        $('#caseModalImage').src=c.image; $('#caseModalImage').alt=c.title;
+        $('#caseModalLabel').textContent=`${c.date} · ${c.label}`; $('#caseModalHero').textContent=c.hero; $('#caseModalCourtShort').textContent=c.court;
+        $('#caseModalTitle').textContent=c.title; $('#caseModalIntro').textContent=c.intro; $('#caseModalDate').textContent=c.date; $('#caseModalCourt').textContent=c.court;
+        $('#caseModalIssue').textContent=c.issue; $('#caseModalDecision').textContent=c.decision;
+        $('#caseModalResult').innerHTML=c.results.map(([k,v])=>`<div><small>${k}</small><strong>${v}</strong></div>`).join('');
+      };
+      const openCase=i=>{fillCaseModal(i);caseModal.classList.add('open');caseModal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';haptic(11)};
+      const closeCase=()=>{caseModal.classList.remove('open');caseModal.setAttribute('aria-hidden','true');document.body.style.overflow=''};
+      $$('.case[data-case]').forEach(card=>{
+        card.addEventListener('click',()=>openCase(+card.dataset.case));
+        card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openCase(+card.dataset.case)}});
+      });
+      $('.case-modal-close')?.addEventListener('click',closeCase); $('.case-modal-backdrop')?.addEventListener('click',closeCase);
+      const switchCase=i=>{const card=$('.case-modal-card',caseModal);card.classList.add('switching');setTimeout(()=>{fillCaseModal(i);requestAnimationFrame(()=>card.classList.remove('switching'))},130);haptic(7)};
+      $('#caseModalPrev')?.addEventListener('click',()=>switchCase(activeCase-1));
+      $('#caseModalNext')?.addEventListener('click',()=>switchCase(activeCase+1));
+
+      // FAQ
+      $$('.faq-q').forEach(btn=>btn.addEventListener('click',()=>{
+        const item=btn.closest('.faq-item'); const open=item.classList.contains('open');
+        $$('.faq-item.open').forEach(i=>i.classList.remove('open'));
+        if(!open)item.classList.add('open');
+      }));
+
+      // Privacy policy popup + cookie notice
+      const policyModal=$('#policyModal');
+      const openPolicy=(toCookies=false)=>{
+        policyModal.classList.add('open'); policyModal.setAttribute('aria-hidden','false'); document.body.style.overflow='hidden';
+        if(toCookies) setTimeout(()=>$('#cookiesPolicy')?.scrollIntoView({block:'start'}),180);
+      };
+      const closePolicy=()=>{policyModal.classList.remove('open');policyModal.setAttribute('aria-hidden','true');document.body.style.overflow='';};
+      $$('.policy-open').forEach(b=>b.addEventListener('click',()=>openPolicy(false)));
+      $$('.cookies-open').forEach(b=>b.addEventListener('click',()=>openPolicy(true)));
+      $('.legal-close').addEventListener('click',closePolicy);
+      $('.legal-backdrop').addEventListener('click',closePolicy);
+
+      const cookieNote=$('#cookieNote');
+      const cookieKey='impravo_technical_storage_notice';
+      try{ if(!localStorage.getItem(cookieKey)) setTimeout(()=>cookieNote.classList.add('show'),850); }catch(e){ setTimeout(()=>cookieNote.classList.add('show'),850); }
+      $('.cookie-ok').addEventListener('click',()=>{
+        cookieNote.classList.remove('show'); haptic(10);
+        try{localStorage.setItem(cookieKey,'accepted');}catch(e){}
+      });
+
+      // Quiz modal
+      const modal=$('#quiz'), progress=$('#quizProgress');
+      let step=1, state={problem:'',handover:''};
+      const showStep=n=>{step=n;$$('.quiz-step',modal).forEach(x=>x.classList.toggle('active',+x.dataset.step===n));progress.style.width=(n/3*100)+'%';};
+      const openQuiz=(preset='')=>{state={problem:preset||'',handover:''};modal.classList.add('open');modal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';showStep(preset?2:1);setTimeout(()=>$('.modal-card',modal).focus?.(),50)};
+      const closeQuiz=()=>{modal.classList.remove('open');modal.setAttribute('aria-hidden','true');document.body.style.overflow='';};
+      $$('.quiz-open').forEach(el=>el.addEventListener('click',()=>openQuiz(el.dataset.problem||'')));
+      $('.modal-close').addEventListener('click',closeQuiz);$('.modal-backdrop').addEventListener('click',closeQuiz);
+      addEventListener('keydown',e=>{if(e.key==='Escape'){if(modal.classList.contains('open'))closeQuiz();if(policyModal.classList.contains('open'))closePolicy();if(caseModal?.classList.contains('open'))closeCase();}});
+      $$('.quiz-step[data-step="1"] .answer').forEach(btn=>btn.addEventListener('click',()=>{state.problem=btn.dataset.value;showStep(2)}));
+      $$('.quiz-step[data-step="2"] .answer').forEach(btn=>btn.addEventListener('click',()=>{state.handover=btn.dataset.value;showStep(3)}));
+      $$('.quiz-back').forEach(btn=>btn.addEventListener('click',()=>showStep(Math.max(1,step-1))));
+
+      const wa=(text)=>`https://api.whatsapp.com/send/?phone=89613709009&text=${encodeURIComponent(text)}`;
+      $('#quizSend').addEventListener('click',()=>{
+        const name=$('#quizName').value.trim(), phone=$('#quizPhone').value.trim();
+        if(!phone){$('#quizPhone').focus();haptic([25,40,25]);return;}
+        const text=`Здравствуйте! Хочу получить первичную оценку ситуации.\n\nПроблема: ${state.problem||'не указано'}\nПередача квартиры: ${state.handover||'не указано'}\nИмя: ${name||'не указано'}\nТелефон: ${phone}`;
+        $('#toast').classList.add('show');setTimeout(()=>$('#toast').classList.remove('show'),1600);haptic(18);window.open(wa(text),'_blank','noopener');
+      });
+
+      // Lead form → WhatsApp
+      $('#leadForm').addEventListener('submit',e=>{
+        e.preventDefault();
+        const text=`Здравствуйте! Хочу получить первичную оценку ситуации.\n\nИмя: ${$('#name').value.trim()}\nТелефон: ${$('#phone').value.trim()}\nСитуация: ${$('#message').value.trim()||'не указано'}`;
+        haptic(18);window.open(wa(text),'_blank','noopener');
+      });
+
+      $('#year').textContent=new Date().getFullYear();
+    })();
+  </script>
+</body>
+</html>
