@@ -6,9 +6,20 @@
   <meta name="theme-color" content="#ece9e1" />
   <meta name="description" content="Имущество и право — помощь в спорах с застройщиками в Уфе. Оценка ситуации, экспертиза, претензия, суд и получение компенсации." />
   <title>Имущество и право — споры с застройщиками</title>
+  <meta name="robots" content="index,follow,max-image-preview:large" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="format-detection" content="telephone=no" />
+  <meta name="color-scheme" content="light" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ru_RU" />
+  <meta property="og:title" content="Имущество и право — споры с застройщиками" />
+  <meta property="og:description" content="Помощь в спорах с застройщиками в Уфе: анализ документов, строительные недостатки, претензия, суд и сопровождение исполнения." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://images.unsplash.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Prata&display=swap" rel="stylesheet" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LegalService","name":"Имущество и право","description":"Юридическое сопровождение споров с застройщиками в Уфе.","telephone":"+7 961 370-90-09","email":"im.pravo@mail.ru","address":{"@type":"PostalAddress","addressLocality":"Уфа","streetAddress":"ул. Менделеева, 137/4, 3 этаж","addressCountry":"RU"},"areaServed":"Уфа"}</script>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Prata&display=swap');
-
     :root{
       --bg:#ece9e1;
       --paper:#f6f4ee;
@@ -599,9 +610,33 @@
       .case-modal-content{padding:30px 34px}
     }
 
+
+    /* production hardening */
+    .skip-link{position:fixed;left:14px;top:12px;z-index:10050;padding:12px 16px;border-radius:999px;background:var(--ink);color:#fff;font-weight:700;font-size:13px;transform:translateY(-160%);transition:transform .25s var(--ease)}
+    .skip-link:focus{transform:none;outline:2px solid #fff;outline-offset:2px}
+    .sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+    section[id],#contact{scroll-margin-top:96px}
+    :where(a,button,input,textarea,[tabindex]):focus-visible{outline:2px solid rgba(40,59,51,.78);outline-offset:4px}
+    .dark-section :where(a,button,[tabindex]):focus-visible{outline-color:rgba(205,216,165,.92)}
+    .case:focus-visible{box-shadow:0 0 0 3px var(--paper),0 0 0 6px rgba(40,59,51,.5),0 22px 52px rgba(31,39,34,.13)}
+    .form-note{margin:12px 4px 0}
+    .noscript-note{position:fixed;z-index:10000;left:12px;right:12px;top:12px;padding:14px 16px;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);font-size:13px;line-height:1.5}
+    .cookie-note.dismissed{opacity:0!important;visibility:hidden!important;pointer-events:none!important;transform:translateY(32px)!important}
+    img{background:#d8d7d1}
+    .section,.dark-section,.contact-shell{content-visibility:auto;contain-intrinsic-size:1px 900px}
+    .hero{content-visibility:visible;contain:none}
+    @media(max-width:760px){
+      input,textarea,select{font-size:16px!important}
+      .cookie-note.dismissed{display:none!important}
+      .field input,.field textarea{min-height:54px}
+      .form-card .btn{min-height:58px}
+    }
+
   </style>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Перейти к содержанию</a>
+  <noscript><div class="noscript-note">Для интерактивных элементов нужен JavaScript. Позвонить: <a href="tel:+79613709009">+7 (961) 370-90-09</a>.</div></noscript>
   <div class="grain"></div>
   <div class="cursor-dot"></div><div class="cursor-ring"></div>
 
@@ -632,7 +667,7 @@
       </nav>
       <div class="nav-actions">
         <a class="btn btn-dark interactive haptic" href="tel:+79613709009">+7 (961) 370-90-09 <span class="arrow">↗</span></a>
-        <button class="menu-btn interactive haptic" id="menuBtn" aria-label="Открыть меню" aria-expanded="false"><i></i></button>
+        <button type="button" class="menu-btn interactive haptic" id="menuBtn" aria-label="Открыть меню" aria-expanded="false"><i></i></button>
       </div>
     </div>
   </header>
@@ -652,7 +687,8 @@
     </div>
   </div>
 
-  <main id="top">
+  <main id="main-content">
+    <span id="top" aria-hidden="true"></span>
     <section class="hero">
       <div class="wrap hero-grid">
         <div class="hero-copy">
@@ -666,15 +702,15 @@
             <div class="hero-sub">
               <p>Разберём документы и недостатки, объясним перспективу и возьмём юридическую работу на себя — от первой претензии до получения результата.</p>
               <div class="hero-ctas">
-                <button class="btn btn-dark interactive haptic quiz-open">Проверить ситуацию <span class="arrow">↗</span></button>
-                <a class="btn btn-light interactive haptic" href="https://api.whatsapp.com/send/?phone=89613709009" target="_blank" rel="noopener">WhatsApp <span class="arrow">↗</span></a>
+                <button type="button" class="btn btn-dark interactive haptic quiz-open">Проверить ситуацию <span class="arrow">↗</span></button>
+                <a class="btn btn-light interactive haptic" href="https://wa.me/79613709009" target="_blank" rel="noopener">WhatsApp <span class="arrow">↗</span></a>
               </div>
             </div>
           </div>
         </div>
 
         <div class="hero-visual" data-reveal data-parallax=".06">
-          <img src="https://images.unsplash.com/photo-1768321915878-84ae4e46f943?auto=format&fit=crop&fm=jpg&q=82&w=1800" alt="Квартира на этапе строительных работ" loading="eager" />
+          <img src="https://images.unsplash.com/photo-1768321915878-84ae4e46f943?auto=format&fit=crop&fm=jpg&q=82&w=1800" alt="Квартира на этапе строительных работ" loading="eager" decoding="async" fetchpriority="high" />
           <div class="visual-badge">Осмотр · экспертиза · право</div>
           <span class="measure m1">проверка геометрии</span>
           <span class="measure m2">фиксация дефектов</span>
@@ -768,19 +804,19 @@
           <div class="cases-viewport" id="casesViewport">
             <div class="cases-track" id="casesTrack">
               <div class="cases-slide">
-                <article class="case interactive haptic" data-case="0" tabindex="0" role="button"><img src="https://images.unsplash.com/photo-1768321903466-313ed74cbb62?auto=format&fit=crop&fm=jpg&q=80&w=1600" alt="Квартира со строительными недостатками" loading="lazy"><span class="case-label">09.06.2021 · строительные недостатки</span><div class="case-copy"><div><h3>151 425 ₽ + неустойка</h3><p>Стоимость устранения недостатков, неустойка, штраф, компенсация и судебные расходы.</p></div><span class="case-arrow">↗</span></div></article>
-                <article class="case interactive haptic" data-case="1" tabindex="0" role="button"><img src="https://images.unsplash.com/photo-1781512436292-f2687f67f605?auto=format&fit=crop&fm=jpg&q=80&w=1200" alt="Современный жилой дом" loading="lazy"><span class="case-label">01.06.2021 · площадь квартиры</span><div class="case-copy"><div><h3>86 673 ₽ за разницу площади</h3><p>Компенсация разницы площади, неустойка, штраф и сопутствующие расходы.</p></div><span class="case-arrow">↗</span></div></article>
-                <article class="case interactive haptic" data-case="2" tabindex="0" role="button"><img src="https://images.unsplash.com/photo-1768321901750-f7b96d774456?auto=format&fit=crop&fm=jpg&q=80&w=1200" alt="Новостройка" loading="lazy"><span class="case-label">11.02.2021 · срок передачи</span><div class="case-copy"><div><h3>200 000 ₽ неустойки</h3><p>Просрочка передачи объекта: неустойка, штраф и компенсация морального вреда.</p></div><span class="case-arrow">↗</span></div></article>
+                <article class="case interactive haptic" data-case="0" tabindex="0" role="button" aria-label="Открыть подробности дела 1"><img src="https://images.unsplash.com/photo-1768321903466-313ed74cbb62?auto=format&fit=crop&fm=jpg&q=80&w=1600" alt="Квартира со строительными недостатками" loading="lazy" decoding="async"><span class="case-label">09.06.2021 · строительные недостатки</span><div class="case-copy"><div><h3>151 425 ₽ + неустойка</h3><p>Стоимость устранения недостатков, неустойка, штраф, компенсация и судебные расходы.</p></div><span class="case-arrow">↗</span></div></article>
+                <article class="case interactive haptic" data-case="1" tabindex="0" role="button" aria-label="Открыть подробности дела 2"><img src="https://images.unsplash.com/photo-1781512436292-f2687f67f605?auto=format&fit=crop&fm=jpg&q=80&w=1200" alt="Современный жилой дом" loading="lazy" decoding="async"><span class="case-label">01.06.2021 · площадь квартиры</span><div class="case-copy"><div><h3>86 673 ₽ за разницу площади</h3><p>Компенсация разницы площади, неустойка, штраф и сопутствующие расходы.</p></div><span class="case-arrow">↗</span></div></article>
+                <article class="case interactive haptic" data-case="2" tabindex="0" role="button" aria-label="Открыть подробности дела 3"><img src="https://images.unsplash.com/photo-1768321901750-f7b96d774456?auto=format&fit=crop&fm=jpg&q=80&w=1200" alt="Новостройка" loading="lazy" decoding="async"><span class="case-label">11.02.2021 · срок передачи</span><div class="case-copy"><div><h3>200 000 ₽ неустойки</h3><p>Просрочка передачи объекта: неустойка, штраф и компенсация морального вреда.</p></div><span class="case-arrow">↗</span></div></article>
               </div>
               <div class="cases-slide">
-                <article class="case interactive haptic" data-case="3" tabindex="0" role="button"><img src="https://images.unsplash.com/photo-1768321901750-f7b96d774456?auto=format&fit=crop&fm=jpg&q=80&w=1600" alt="Квартира на этапе ремонта" loading="lazy"><span class="case-label">28.07.2020 · строительные недостатки</span><div class="case-copy"><div><h3>165 070 ₽ на устранение</h3><p>Недостатки квартиры, неустойка, экспертиза, представитель и штраф.</p></div><span class="case-arrow">↗</span></div></article>
-                <article class="case interactive haptic" data-case="4" tabindex="0" role="button"><img src="https://images.unsplash.com/photo-1768321903466-313ed74cbb62?auto=format&fit=crop&fm=jpg&q=80&w=1200" alt="Строительная экспертиза" loading="lazy"><span class="case-label">08.07.2020 · недостатки + сроки</span><div class="case-copy"><div><h3>265 526 ₽ на недостатки</h3><p>Также взысканы неустойка, штраф, компенсация морального вреда и расходы.</p></div><span class="case-arrow">↗</span></div></article>
-                <article class="case interactive haptic" data-case="5" tabindex="0" role="button"><img src="https://images.unsplash.com/photo-1781512436292-f2687f67f605?auto=format&fit=crop&fm=jpg&q=80&w=1200" alt="Жилой комплекс" loading="lazy"><span class="case-label">18.05.2020 · неустойка по ДДУ</span><div class="case-copy"><div><h3>340 000 ₽ неустойки</h3><p>Штраф, моральный вред и расходы на юридические услуги.</p></div><span class="case-arrow">↗</span></div></article>
+                <article class="case interactive haptic" data-case="3" tabindex="0" role="button" aria-label="Открыть подробности дела 4"><img src="https://images.unsplash.com/photo-1768321901750-f7b96d774456?auto=format&fit=crop&fm=jpg&q=80&w=1600" alt="Квартира на этапе ремонта" loading="lazy" decoding="async"><span class="case-label">28.07.2020 · строительные недостатки</span><div class="case-copy"><div><h3>165 070 ₽ на устранение</h3><p>Недостатки квартиры, неустойка, экспертиза, представитель и штраф.</p></div><span class="case-arrow">↗</span></div></article>
+                <article class="case interactive haptic" data-case="4" tabindex="0" role="button" aria-label="Открыть подробности дела 5"><img src="https://images.unsplash.com/photo-1768321903466-313ed74cbb62?auto=format&fit=crop&fm=jpg&q=80&w=1200" alt="Строительная экспертиза" loading="lazy" decoding="async"><span class="case-label">08.07.2020 · недостатки + сроки</span><div class="case-copy"><div><h3>265 526 ₽ на недостатки</h3><p>Также взысканы неустойка, штраф, компенсация морального вреда и расходы.</p></div><span class="case-arrow">↗</span></div></article>
+                <article class="case interactive haptic" data-case="5" tabindex="0" role="button" aria-label="Открыть подробности дела 6"><img src="https://images.unsplash.com/photo-1781512436292-f2687f67f605?auto=format&fit=crop&fm=jpg&q=80&w=1200" alt="Жилой комплекс" loading="lazy" decoding="async"><span class="case-label">18.05.2020 · неустойка по ДДУ</span><div class="case-copy"><div><h3>340 000 ₽ неустойки</h3><p>Штраф, моральный вред и расходы на юридические услуги.</p></div><span class="case-arrow">↗</span></div></article>
               </div>
               <div class="cases-slide">
-                <article class="case interactive haptic" data-case="6" tabindex="0" role="button"><img src="https://images.unsplash.com/photo-1781512436292-f2687f67f605?auto=format&fit=crop&fm=jpg&q=80&w=1600" alt="Многоквартирный жилой дом" loading="lazy"><span class="case-label">16.08.2019 · просрочка передачи</span><div class="case-copy"><div><h3>343 000 ₽ неустойки</h3><p>Суд также взыскал штраф за неудовлетворение требований добровольно.</p></div><span class="case-arrow">↗</span></div></article>
-                <article class="case interactive haptic" data-case="7" tabindex="0" role="button"><img src="https://images.unsplash.com/photo-1768321903466-313ed74cbb62?auto=format&fit=crop&fm=jpg&q=80&w=1200" alt="Строительные работы в квартире" loading="lazy"><span class="case-label">29.05.2019 · сроки + недостатки</span><div class="case-copy"><div><h3>247 797 ₽ за просрочку</h3><p>Плюс стоимость устранения недостатков, дополнительная неустойка и штраф.</p></div><span class="case-arrow">↗</span></div></article>
-                <article class="case interactive haptic" data-case="8" tabindex="0" role="button"><img src="https://images.unsplash.com/photo-1768321901750-f7b96d774456?auto=format&fit=crop&fm=jpg&q=80&w=1200" alt="Осмотр квартиры" loading="lazy"><span class="case-label">04.10.2018 · дефекты квартиры</span><div class="case-copy"><div><h3>248 943 ₽ убытков</h3><p>Дополнительно взысканы неустойка, экспертные расходы, штраф и компенсация.</p></div><span class="case-arrow">↗</span></div></article>
+                <article class="case interactive haptic" data-case="6" tabindex="0" role="button" aria-label="Открыть подробности дела 7"><img src="https://images.unsplash.com/photo-1781512436292-f2687f67f605?auto=format&fit=crop&fm=jpg&q=80&w=1600" alt="Многоквартирный жилой дом" loading="lazy" decoding="async"><span class="case-label">16.08.2019 · просрочка передачи</span><div class="case-copy"><div><h3>343 000 ₽ неустойки</h3><p>Суд также взыскал штраф за неудовлетворение требований добровольно.</p></div><span class="case-arrow">↗</span></div></article>
+                <article class="case interactive haptic" data-case="7" tabindex="0" role="button" aria-label="Открыть подробности дела 8"><img src="https://images.unsplash.com/photo-1768321903466-313ed74cbb62?auto=format&fit=crop&fm=jpg&q=80&w=1200" alt="Строительные работы в квартире" loading="lazy" decoding="async"><span class="case-label">29.05.2019 · сроки + недостатки</span><div class="case-copy"><div><h3>247 797 ₽ за просрочку</h3><p>Плюс стоимость устранения недостатков, дополнительная неустойка и штраф.</p></div><span class="case-arrow">↗</span></div></article>
+                <article class="case interactive haptic" data-case="8" tabindex="0" role="button" aria-label="Открыть подробности дела 9"><img src="https://images.unsplash.com/photo-1768321901750-f7b96d774456?auto=format&fit=crop&fm=jpg&q=80&w=1200" alt="Осмотр квартиры" loading="lazy" decoding="async"><span class="case-label">04.10.2018 · дефекты квартиры</span><div class="case-copy"><div><h3>248 943 ₽ убытков</h3><p>Дополнительно взысканы неустойка, экспертные расходы, штраф и компенсация.</p></div><span class="case-arrow">↗</span></div></article>
               </div>
             </div>
           </div>
@@ -808,7 +844,7 @@
           </div>
         </div>
         <div class="payment-visual" data-reveal>
-          <img src="https://images.unsplash.com/photo-1768321915878-84ae4e46f943?auto=format&fit=crop&fm=jpg&q=76&w=1500" alt="Недвижимость на этапе осмотра" loading="lazy" />
+          <img src="https://images.unsplash.com/photo-1768321915878-84ae4e46f943?auto=format&fit=crop&fm=jpg&q=76&w=1500" alt="Недвижимость на этапе осмотра" loading="lazy" decoding="async" />
           <div class="payment-quote"><strong>Сначала понимаете условия. Потом принимаете решение.</strong><span>Без скрытых формулировок в интерфейсе и мелкого рекламного текста.</span></div>
         </div>
       </div>
@@ -820,11 +856,11 @@
         <div class="faq-grid">
           <aside class="faq-aside" data-reveal><p>Ответы здесь сформулированы осторожно: итог зависит от документов, даты правоотношений, характера недостатков и действующей редакции законодательства.</p></aside>
           <div class="accordion" data-reveal>
-            <div class="faq-item"><button class="faq-q haptic"><span>Я уже подписал акт приёма-передачи. Обращаться поздно?</span><span class="plus"></span></button><div class="faq-a"><div><p>Сам факт подписания акта не означает автоматически, что все возможные требования утрачены. Нужно посмотреть документы, дату передачи и характер недостатков. На консультации юрист оценит именно вашу ситуацию.</p></div></div></div>
-            <div class="faq-item"><button class="faq-q haptic"><span>Нужно ли мне самому ходить в суд?</span><span class="plus"></span></button><div class="faq-a"><div><p>Цель сопровождения — максимально снять процессуальную нагрузку с клиента. Конкретный порядок участия зависит от дела и оформленных полномочий представителя.</p></div></div></div>
-            <div class="faq-item"><button class="faq-q haptic"><span>Какие документы подготовить для первой оценки?</span><span class="plus"></span></button><div class="faq-a"><div><p>Обычно полезны ДДУ, акт передачи, переписка с застройщиком, фотографии недостатков и имеющиеся экспертные документы. Если чего-то нет, это можно обсудить на первичной консультации.</p></div></div></div>
-            <div class="faq-item"><button class="faq-q haptic"><span>Сколько можно взыскать с застройщика?</span><span class="plus"></span></button><div class="faq-a"><div><p>Универсальной суммы нет. Она зависит от обстоятельств, доказательств и применимого регулирования. Поэтому на сайте не обещаем фиксированную выплату до изучения документов.</p></div></div></div>
-            <div class="faq-item"><button class="faq-q haptic"><span>Сколько времени занимает дело?</span><span class="plus"></span></button><div class="faq-a"><div><p>Срок зависит от досудебной стадии, необходимости экспертизы, загруженности суда, поведения сторон и дальнейшего исполнения. После анализа документов можно дать более предметный ориентир.</p></div></div></div>
+            <div class="faq-item"><button type="button" class="faq-q haptic" aria-expanded="false" aria-controls="faq1"><span>Я уже подписал акт приёма-передачи. Обращаться поздно?</span><span class="plus" aria-hidden="true"></span></button><div class="faq-a" id="faq1"><div><p>Сам факт подписания акта не означает автоматически, что все возможные требования утрачены. Нужно посмотреть документы, дату передачи и характер недостатков. На консультации юрист оценит именно вашу ситуацию.</p></div></div></div>
+            <div class="faq-item"><button type="button" class="faq-q haptic" aria-expanded="false" aria-controls="faq2"><span>Нужно ли мне самому ходить в суд?</span><span class="plus" aria-hidden="true"></span></button><div class="faq-a" id="faq2"><div><p>Цель сопровождения — максимально снять процессуальную нагрузку с клиента. Конкретный порядок участия зависит от дела и оформленных полномочий представителя.</p></div></div></div>
+            <div class="faq-item"><button type="button" class="faq-q haptic" aria-expanded="false" aria-controls="faq3"><span>Какие документы подготовить для первой оценки?</span><span class="plus" aria-hidden="true"></span></button><div class="faq-a" id="faq3"><div><p>Обычно полезны ДДУ, акт передачи, переписка с застройщиком, фотографии недостатков и имеющиеся экспертные документы. Если чего-то нет, это можно обсудить на первичной консультации.</p></div></div></div>
+            <div class="faq-item"><button type="button" class="faq-q haptic" aria-expanded="false" aria-controls="faq4"><span>Сколько можно взыскать с застройщика?</span><span class="plus" aria-hidden="true"></span></button><div class="faq-a" id="faq4"><div><p>Универсальной суммы нет. Она зависит от обстоятельств, доказательств и применимого регулирования. Поэтому на сайте не обещаем фиксированную выплату до изучения документов.</p></div></div></div>
+            <div class="faq-item"><button type="button" class="faq-q haptic" aria-expanded="false" aria-controls="faq5"><span>Сколько времени занимает дело?</span><span class="plus" aria-hidden="true"></span></button><div class="faq-a" id="faq5"><div><p>Срок зависит от досудебной стадии, необходимости экспертизы, загруженности суда, поведения сторон и дальнейшего исполнения. После анализа документов можно дать более предметный ориентир.</p></div></div></div>
           </div>
         </div>
       </div>
@@ -839,11 +875,12 @@
             <p>Оставьте контакты и коротко опишите проблему. Юрист посмотрит ситуацию и свяжется с вами удобным способом.</p>
           </div>
           <form class="form-card" id="leadForm" data-reveal>
-            <div class="field"><input id="name" autocomplete="name" placeholder="Ваше имя" required /></div>
-            <div class="field"><input id="phone" autocomplete="tel" inputmode="tel" placeholder="Номер телефона" required /></div>
-            <div class="field"><textarea id="message" placeholder="Коротко: что произошло?"></textarea></div>
+            <div class="field"><label class="sr-only" for="name">Ваше имя</label><input id="name" name="name" type="text" autocomplete="name" placeholder="Ваше имя" required /></div>
+            <div class="field"><label class="sr-only" for="phone">Номер телефона</label><input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="Номер телефона" aria-describedby="phoneHint" required /><span class="sr-only" id="phoneHint">Введите номер телефона, не менее десяти цифр</span></div>
+            <div class="field"><label class="sr-only" for="message">Описание ситуации</label><textarea id="message" name="message" placeholder="Коротко: что произошло?"></textarea></div>
             <label class="consent"><input type="checkbox" required /><span>Даю согласие на обработку персональных данных и подтверждаю, что ознакомился с <button class="legal-link policy-open" type="button">Политикой обработки персональных данных</button>.</span></label>
             <button class="btn btn-dark haptic interactive" type="submit">Получить оценку ситуации <span class="arrow">↗</span></button>
+            <p class="small form-note">После нажатия откроется WhatsApp с заполненным сообщением — вы сможете проверить его перед отправкой.</p>
           </form>
         </div>
         <div class="contact-links" data-reveal>
@@ -861,22 +898,22 @@
 
   <div class="legal-modal" id="policyModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="policyTitle">
     <div class="legal-backdrop"></div>
-    <article class="legal-card">
+    <article class="legal-card" tabindex="-1">
       <button class="legal-close haptic" type="button" aria-label="Закрыть">×</button>
       <div class="legal-kicker">Конфиденциальность</div>
       <h2 id="policyTitle">Политика обработки персональных данных</h2>
       <div class="legal-meta"><span>Оператор: «Имущество и право»</span><span>Контакт: im.pravo@mail.ru</span></div>
       <p>Настоящая Политика определяет порядок обработки и защиты персональных данных посетителей сайта и лиц, направляющих обращения через формы связи.</p>
       <h3>1. Какие данные могут обрабатываться</h3>
-      <p>Имя, номер телефона, адрес электронной почты, содержание обращения, а также технические данные, необходимые для корректной работы сайта.</p>
+      <p>Имя, номер телефона и содержание обращения, если пользователь самостоятельно вводит их в форму; адрес электронной почты — при обращении по почте; а также технические данные, необходимые для корректной работы интерфейса.</p>
       <h3>2. Цели обработки</h3>
       <ul><li>обработка обращений и обратная связь;</li><li>подготовка первичной оценки ситуации;</li><li>исполнение договорных и законных обязанностей;</li><li>обеспечение работоспособности и безопасности сайта.</li></ul>
       <h3>3. Основания и срок обработки</h3>
       <p>Данные обрабатываются на основании согласия пользователя и в иных случаях, предусмотренных законодательством Российской Федерации. Срок хранения определяется целью обработки, требованиями закона и необходимостью защиты законных интересов сторон.</p>
       <h3>4. Передача данных</h3>
-      <p>Персональные данные не передаются третьим лицам без законного основания. При использовании внешних сервисов связи информация может обрабатываться соответствующим сервисом по его правилам.</p>
+      <p>Сайт не отправляет содержимое формы на собственный сервер: при продолжении в WhatsApp введённые данные подставляются в текст сообщения, который пользователь проверяет и отправляет самостоятельно. После перехода информация обрабатывается WhatsApp по правилам этого сервиса. При обращении по электронной почте данные обрабатываются почтовыми сервисами сторон.</p>
       <h3 id="cookiesPolicy">5. Cookie и локальное хранилище</h3>
-      <p>Сайт использует только технические средства хранения, необходимые для работы интерфейса и запоминания выбора в уведомлении о cookie. Маркетинговые и рекламные cookie в этой версии сайта не используются.</p>
+      <p>Сайт использует только техническое локальное хранилище браузера для запоминания выбора в этом уведомлении. Маркетинговые, рекламные и аналитические cookie в текущей версии сайта не используются.</p>
       <h3>6. Права пользователя</h3>
       <p>Пользователь может запросить сведения об обработке своих данных, их уточнение, ограничение обработки или удаление в случаях, предусмотренных законом, а также отозвать согласие, направив обращение на электронную почту оператора.</p>
       <h3>7. Защита данных</h3>
@@ -886,19 +923,19 @@
     </article>
   </div>
 
-  <div class="cookie-note" id="cookieNote" role="status" aria-live="polite">
-    <p>Используем только технические cookie и локальное хранилище, чтобы сайт работал корректно и запоминал ваш выбор.</p>
+  <div class="cookie-note" id="cookieNote" role="dialog" aria-label="Настройки сайта" aria-live="polite">
+    <p>Используем только техническое локальное хранилище, чтобы запомнить ваш выбор. Рекламных и аналитических cookie нет.</p>
     <div class="cookie-actions">
       <button class="cookies-open haptic" type="button">Подробнее</button>
       <button class="cookie-ok haptic" type="button">Хорошо</button>
     </div>
   </div>
 
-  <div class="mobile-cta"><button class="btn btn-dark haptic quiz-open">Проверить ситуацию <span class="arrow">↗</span></button></div>
+  <div class="mobile-cta"><button type="button" class="btn btn-dark haptic quiz-open">Проверить ситуацию <span class="arrow">↗</span></button></div>
 
   <div class="case-modal" id="caseModal" aria-hidden="true">
     <div class="case-modal-backdrop"></div>
-    <div class="case-modal-card" role="dialog" aria-modal="true" aria-labelledby="caseModalTitle">
+    <div class="case-modal-card" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="caseModalTitle">
       <button class="case-modal-close haptic" type="button" aria-label="Закрыть">×</button>
       <div class="case-modal-grid">
         <div class="case-modal-media"><img id="caseModalImage" src="" alt=""><span class="case-modal-label" id="caseModalLabel"></span><div class="case-modal-media-copy"><strong id="caseModalHero"></strong><span id="caseModalCourtShort"></span></div></div>
@@ -915,44 +952,44 @@
 
   <div class="modal" id="quiz" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Оценка ситуации">
     <div class="modal-backdrop"></div>
-    <div class="modal-card">
-      <button class="modal-close haptic" aria-label="Закрыть">×</button>
+    <div class="modal-card" tabindex="-1">
+      <button type="button" class="modal-close haptic" aria-label="Закрыть">×</button>
       <div class="quiz-progress"><i id="quizProgress"></i></div>
       <div class="quiz-step active" data-step="1">
         <div class="eyebrow">Шаг 1 из 3</div>
         <h3>Что произошло с квартирой?</h3>
         <div class="answers">
-          <button class="answer haptic" data-value="Строительные недостатки">Нашли строительные недостатки <span>↗</span></button>
-          <button class="answer haptic" data-value="Просрочка передачи">Задержали передачу квартиры <span>↗</span></button>
-          <button class="answer haptic" data-value="Не устраняют недостатки">Не устраняют выявленные дефекты <span>↗</span></button>
-          <button class="answer haptic" data-value="Несоответствие площади">Не совпадает площадь <span>↗</span></button>
-          <button class="answer haptic" data-value="Другое">Другая ситуация <span>↗</span></button>
+          <button type="button" class="answer haptic" data-value="Строительные недостатки">Нашли строительные недостатки <span>↗</span></button>
+          <button type="button" class="answer haptic" data-value="Просрочка передачи">Задержали передачу квартиры <span>↗</span></button>
+          <button type="button" class="answer haptic" data-value="Не устраняют недостатки">Не устраняют выявленные дефекты <span>↗</span></button>
+          <button type="button" class="answer haptic" data-value="Несоответствие площади">Не совпадает площадь <span>↗</span></button>
+          <button type="button" class="answer haptic" data-value="Другое">Другая ситуация <span>↗</span></button>
         </div>
       </div>
       <div class="quiz-step" data-step="2">
         <div class="eyebrow">Шаг 2 из 3</div>
         <h3>Квартира уже передана вам?</h3>
         <div class="answers">
-          <button class="answer haptic" data-value="Да, акт подписан">Да, акт подписан <span>↗</span></button>
-          <button class="answer haptic" data-value="Нет, ещё не передана">Нет, ещё не передана <span>↗</span></button>
-          <button class="answer haptic" data-value="Есть спор по акту">Есть спор по акту / замечаниям <span>↗</span></button>
+          <button type="button" class="answer haptic" data-value="Да, акт подписан">Да, акт подписан <span>↗</span></button>
+          <button type="button" class="answer haptic" data-value="Нет, ещё не передана">Нет, ещё не передана <span>↗</span></button>
+          <button type="button" class="answer haptic" data-value="Есть спор по акту">Есть спор по акту / замечаниям <span>↗</span></button>
         </div>
-        <button class="quiz-back haptic">← Назад</button>
+        <button type="button" class="quiz-back haptic">← Назад</button>
       </div>
       <div class="quiz-step" data-step="3">
         <div class="eyebrow">Шаг 3 из 3</div>
         <h3>Куда отправить первичную оценку?</h3>
         <div class="quiz-final">
-          <input id="quizName" placeholder="Ваше имя" autocomplete="name" />
-          <input id="quizPhone" placeholder="Номер телефона" autocomplete="tel" inputmode="tel" />
-          <button class="btn btn-dark haptic" id="quizSend">Продолжить в WhatsApp <span class="arrow">↗</span></button>
+          <label class="sr-only" for="quizName">Ваше имя</label><input id="quizName" type="text" placeholder="Ваше имя" autocomplete="name" />
+          <label class="sr-only" for="quizPhone">Номер телефона</label><input id="quizPhone" type="tel" placeholder="Номер телефона" autocomplete="tel" inputmode="tel" aria-describedby="quizPhoneHint" /><span class="sr-only" id="quizPhoneHint">Введите номер телефона, не менее десяти цифр</span>
+          <button type="button" class="btn btn-dark haptic" id="quizSend">Продолжить в WhatsApp <span class="arrow">↗</span></button>
           <p class="small">Нажатие откроет WhatsApp с уже заполненным описанием ситуации. Ничего автоматически не отправляется.</p>
         </div>
-        <button class="quiz-back haptic">← Назад</button>
+        <button type="button" class="quiz-back haptic">← Назад</button>
       </div>
     </div>
   </div>
-  <div class="toast" id="toast">Открываем WhatsApp…</div>
+  <div class="toast" id="toast" role="status" aria-live="polite">Открываем WhatsApp…</div>
 
   <script>
     (() => {
@@ -960,6 +997,12 @@
       const $$ = (s,root=document)=>[...root.querySelectorAll(s)];
       const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
       const touch = matchMedia('(hover:none)').matches;
+      const digits = value => (value || '').replace(/\D/g,'');
+      const validPhone = value => digits(value).length >= 10;
+      const safeOpen = url => { const win = window.open(url,'_blank','noopener,noreferrer'); if(!win) location.href=url; };
+      let lastDialogFocus = null;
+      const rememberFocus = () => { lastDialogFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null; };
+      const restoreFocus = () => { const el=lastDialogFocus; lastDialogFocus=null; if(el && document.contains(el)) requestAnimationFrame(()=>el.focus({preventScroll:true})); };
 
       // Header
       const header = $('#header');
@@ -1098,17 +1141,18 @@
       // FAQ
       $$('.faq-q').forEach(btn=>btn.addEventListener('click',()=>{
         const item=btn.closest('.faq-item'); const open=item.classList.contains('open');
-        $$('.faq-item.open').forEach(i=>i.classList.remove('open'));
-        if(!open)item.classList.add('open');
+        $$('.faq-item.open').forEach(i=>{i.classList.remove('open');i.querySelector('.faq-q')?.setAttribute('aria-expanded','false')});
+        if(!open){item.classList.add('open');btn.setAttribute('aria-expanded','true')} else btn.setAttribute('aria-expanded','false');
       }));
 
       // Privacy policy popup + cookie notice
       const policyModal=$('#policyModal');
       const openPolicy=(toCookies=false)=>{
-        policyModal.classList.add('open'); policyModal.setAttribute('aria-hidden','false'); document.body.style.overflow='hidden';
+        rememberFocus();policyModal.classList.add('open'); policyModal.setAttribute('aria-hidden','false'); document.body.style.overflow='hidden';
+        requestAnimationFrame(()=>$('.legal-close',policyModal)?.focus());
         if(toCookies) setTimeout(()=>$('#cookiesPolicy')?.scrollIntoView({block:'start'}),180);
       };
-      const closePolicy=()=>{policyModal.classList.remove('open');policyModal.setAttribute('aria-hidden','true');document.body.style.overflow='';};
+      const closePolicy=()=>{policyModal.classList.remove('open');policyModal.setAttribute('aria-hidden','true');document.body.style.overflow='';restoreFocus();};
       $$('.policy-open').forEach(b=>b.addEventListener('click',()=>openPolicy(false)));
       $$('.cookies-open').forEach(b=>b.addEventListener('click',()=>openPolicy(true)));
       $('.legal-close').addEventListener('click',closePolicy);
@@ -1117,17 +1161,18 @@
       const cookieNote=$('#cookieNote');
       const cookieKey='impravo_technical_storage_notice';
       try{ if(!localStorage.getItem(cookieKey)) setTimeout(()=>cookieNote.classList.add('show'),850); }catch(e){ setTimeout(()=>cookieNote.classList.add('show'),850); }
-      $('.cookie-ok').addEventListener('click',()=>{
-        cookieNote.classList.remove('show'); haptic(10);
+      $('.cookie-ok')?.addEventListener('click',()=>{
+        cookieNote.classList.remove('show');cookieNote.classList.add('dismissed'); haptic(10);
         try{localStorage.setItem(cookieKey,'accepted');}catch(e){}
+        setTimeout(()=>{cookieNote.hidden=true;},420);
       });
 
       // Quiz modal
       const modal=$('#quiz'), progress=$('#quizProgress');
       let step=1, state={problem:'',handover:''};
       const showStep=n=>{step=n;$$('.quiz-step',modal).forEach(x=>x.classList.toggle('active',+x.dataset.step===n));progress.style.width=(n/3*100)+'%';};
-      const openQuiz=(preset='')=>{state={problem:preset||'',handover:''};modal.classList.add('open');modal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';showStep(preset?2:1);setTimeout(()=>$('.modal-card',modal).focus?.(),50)};
-      const closeQuiz=()=>{modal.classList.remove('open');modal.setAttribute('aria-hidden','true');document.body.style.overflow='';};
+      const openQuiz=(preset='')=>{rememberFocus();state={problem:preset||'',handover:''};modal.classList.add('open');modal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';showStep(preset?2:1);setTimeout(()=>$('.modal-close',modal)?.focus(),50)};
+      const closeQuiz=()=>{modal.classList.remove('open');modal.setAttribute('aria-hidden','true');document.body.style.overflow='';restoreFocus();};
       $$('.quiz-open').forEach(el=>el.addEventListener('click',()=>openQuiz(el.dataset.problem||'')));
       $('.modal-close').addEventListener('click',closeQuiz);$('.modal-backdrop').addEventListener('click',closeQuiz);
       addEventListener('keydown',e=>{if(e.key==='Escape'){if(modal.classList.contains('open'))closeQuiz();if(policyModal.classList.contains('open'))closePolicy();if(caseModal?.classList.contains('open'))closeCase();}});
@@ -1135,19 +1180,37 @@
       $$('.quiz-step[data-step="2"] .answer').forEach(btn=>btn.addEventListener('click',()=>{state.handover=btn.dataset.value;showStep(3)}));
       $$('.quiz-back').forEach(btn=>btn.addEventListener('click',()=>showStep(Math.max(1,step-1))));
 
-      const wa=(text)=>`https://api.whatsapp.com/send/?phone=89613709009&text=${encodeURIComponent(text)}`;
+      const wa=(text)=>`https://wa.me/79613709009?text=${encodeURIComponent(text)}`;
       $('#quizSend').addEventListener('click',()=>{
         const name=$('#quizName').value.trim(), phone=$('#quizPhone').value.trim();
-        if(!phone){$('#quizPhone').focus();haptic([25,40,25]);return;}
+        if(!validPhone(phone)){$('#quizPhone').setAttribute('aria-invalid','true');$('#quizPhone').focus();haptic([25,40,25]);return;}
+        $('#quizPhone').removeAttribute('aria-invalid');
         const text=`Здравствуйте! Хочу получить первичную оценку ситуации.\n\nПроблема: ${state.problem||'не указано'}\nПередача квартиры: ${state.handover||'не указано'}\nИмя: ${name||'не указано'}\nТелефон: ${phone}`;
-        $('#toast').classList.add('show');setTimeout(()=>$('#toast').classList.remove('show'),1600);haptic(18);window.open(wa(text),'_blank','noopener');
+        $('#toast').classList.add('show');setTimeout(()=>$('#toast').classList.remove('show'),1600);haptic(18);safeOpen(wa(text));
       });
 
       // Lead form → WhatsApp
       $('#leadForm').addEventListener('submit',e=>{
         e.preventDefault();
-        const text=`Здравствуйте! Хочу получить первичную оценку ситуации.\n\nИмя: ${$('#name').value.trim()}\nТелефон: ${$('#phone').value.trim()}\nСитуация: ${$('#message').value.trim()||'не указано'}`;
-        haptic(18);window.open(wa(text),'_blank','noopener');
+        const phone=$('#phone').value.trim();
+        if(!validPhone(phone)){ $('#phone').setAttribute('aria-invalid','true'); $('#phone').focus(); haptic([25,40,25]); return; }
+        $('#phone').removeAttribute('aria-invalid');
+        const text=`Здравствуйте! Хочу получить первичную оценку ситуации.\n\nИмя: ${$('#name').value.trim()}\nТелефон: ${phone}\nСитуация: ${$('#message').value.trim()||'не указано'}`;
+        haptic(18);safeOpen(wa(text));
+      });
+
+      ['phone','quizPhone'].forEach(id=>$('#'+id)?.addEventListener('input',e=>e.currentTarget.removeAttribute('aria-invalid')));
+
+      // Keep keyboard users inside the top-most dialog while it is open.
+      document.addEventListener('keydown',e=>{
+        if(e.key!=='Tab') return;
+        const root = caseModal?.classList.contains('open') ? caseModal : policyModal?.classList.contains('open') ? policyModal : modal?.classList.contains('open') ? modal : null;
+        if(!root) return;
+        const nodes=$$('a[href],button:not([disabled]),input:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])',root).filter(el=>el.offsetParent!==null);
+        if(!nodes.length) return;
+        const first=nodes[0],last=nodes[nodes.length-1];
+        if(e.shiftKey && document.activeElement===first){e.preventDefault();last.focus();}
+        else if(!e.shiftKey && document.activeElement===last){e.preventDefault();first.focus();}
       });
 
       $('#year').textContent=new Date().getFullYear();
